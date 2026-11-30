@@ -845,11 +845,25 @@ Les filtres que nous allons voir dans la suite sont donc toujours définis comme
 
 Les éléments structurants classiques en traitement d'images sont les suivants :
 
-* Le **carré** : $B = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; \max(|x|,|y|) \leq r \right\}$.
+* Le **carré** : $E = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; \max(|x|,|y|) \leq r \right\}$.
 
-* La **croix** : $B = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; |x| + |y| \leq r \right\}$.
+* La **croix** : $E = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; |x| + |y| \leq r \right\}$.
 
-* Le **disque** : $B = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; x^2 + y^2 \leq r^2 \right\}$.
+* Le **disque** : $E = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; x^2 + y^2 \leq r^2 \right\}$.
+
+Avec $r$ la dimension choisie pour l'élément structurant.
+
+L'idée étant de "déplacer" ce masque sur l'image, on définit la **translation** par $z \in \mathbb{Z}^2$ d'un élément structurant $E$ comme l'ensemble $E_z = \{ e + z \mid e \in E \}$.
+
+On définit aussi le **symétrique** d'un élément structurant comme l'ensemble $\check{E} = \{ -e \mid e \in E \}$.
+
+Les opérations morphologiques les plus classiques sont :
+
+* L'**érosion**, souvent notée $\ominus$ est définie comme : $I_b \ominus E = \left\{ z \in \mathbb{Z}^2 \;\middle|\; E_z \subseteq I_b \right\}$.
+
+* La **dilatation**, souvent notée $\oplus$, est définie comme : $I_b \oplus E = \left\{ z \in \mathbb{Z}^2 \;\middle|\; \check{E}_z \cap I_b \neq \emptyset \right\}$.
+
+
 
 Pour généraliser les opérations morphologiques à des images en **niveaux de gris**,  
 
