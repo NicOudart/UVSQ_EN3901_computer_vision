@@ -832,7 +832,7 @@ C'est pourquoi on limite en général la taille de la fenêtre à 7 pixels grand
 Le second type de filtrage non-linéaire que nous allons traiter sont les **opérateurs morphologiques**.
 Il s'agit d'une application aux images numériques de la théorie de la morphologie en mathématiques.
 
-Pour chacune de ces méthodes, nous commencerons par donner leur définition dans le cas simple d'une image numérique **binaire** (ne contenant que 2 valeurs possibles 0 ou 1), puis nous les généraliserons à une image en **niveaux de gris**.
+Nous commencerons par donner la définition de ces opérateurs dans le cas simple d'une image numérique **binaire** (ne contenant que 2 valeurs possibles 0 ou 1), puis nous les généraliserons à une image en **niveaux de gris**.
 
 Partons du principe que la position $(x,y)$ de chaque pixel appartient à $\mathbb{Z}^2$.
 Une image numérique **binaire** $I_b$ peut être vue comme **l'ensemble des positions des pixels ayant la valeur 1**, en considérant alors 0 comme une valeur par défaut.
@@ -845,19 +845,15 @@ Les filtres que nous allons voir dans la suite sont donc toujours définis comme
 
 Les éléments structurants classiques en traitement d'images sont les suivants :
 
-* Le **carré** :
+* Le **carré** : $B = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; \max(|x|,|y|) \leq r \right\}$.
 
-* La **croix** :
+* La **croix** : $B = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; |x| + |y| \leq r \right\}$.
 
-* Le **disque** :
+* Le **disque** : $B = \left\{ (x,y) \in \mathbb{Z}^2 \;\middle|\; x^2 + y^2 \leq r^2 \right\}$.
 
-Pour généraliser les opération morphologiques à des images en **niveaux de gris**,  
-
-### Erosion et dilatation
+Pour généraliser les opérations morphologiques à des images en **niveaux de gris**,  
 
 ![Exemple d'érosion ou de dilatation d'image](img/Chap2_example_erosion_dilatation.png)
-
-### Ouverture et fermeture
 
 ![Exemple d'ouverture et de fermeture d'image](img/Chap2_example_opening_closing.png)
 
