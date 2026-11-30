@@ -857,15 +857,35 @@ L'idée étant de "déplacer" ce masque sur l'image, on définit la **translatio
 
 On définit aussi le **symétrique** d'un élément structurant comme l'ensemble $\check{E} = \{ -e \mid e \in E \}$.
 
-Les opérations morphologiques les plus classiques sont :
+Les opérations morphologiques élémentaires sont :
 
 * L'**érosion**, souvent notée $\ominus$ est définie comme : $I_b \ominus E = \left\{ z \in \mathbb{Z}^2 \;\middle|\; E_z \subseteq I_b \right\}$.
+Son nom vient du fait qu'elle a tendance à "éroder" les objets de l'image.
 
 * La **dilatation**, souvent notée $\oplus$, est définie comme : $I_b \oplus E = \left\{ z \in \mathbb{Z}^2 \;\middle|\; \check{E}_z \cap I_b \neq \emptyset \right\}$.
+Son nom vient du fait qu'elle a tendance à "dilater" les objets de l'image.
 
+![]()
 
+Il est possible de combiner ces 2 opérations élémentaires pour définir des opérations plus complexes :
 
-Pour généraliser les opérations morphologiques à des images en **niveaux de gris**,  
+* L'**ouverture**, souvent notée $\circ$, est définie comme : $I_b \circ E = (I_b \ominus E) \oplus E$.
+Elle permet d'effacer les motifs plus petits que les dimensions de $E$ tout en préservant la taille des autres objets.
+
+* La **fermeture**, souvent notée $\bullet$, est définie comme : $I_b \bullet E = (I_b \oplus E) \ominus E$.
+Elle permet de combler les motifs plus petits que les dimensions de $E$ tout en préservant la taille des autres objets.
+
+![]()
+
+Pour généraliser les opérations morphologiques à des images en **niveaux de gris**, il faut changer d'approche : on passe d'un approche "ensembliste" à une approche "**fonctionnelle**".
+Une image numérique en niveaux de gris $I_g(z)$ peut être vue comme une **fonction** de $\mathbb{Z}^2$ dans ${0,...,255}$ pour une profondeur de 8 bits, associant à chaque pixel de coordonnées $z=(x,y)$ de l'image une valeur entière entre 0 et 255.
+
+L'**élément structurant** sera alors aussi une **fonction** $E(w)$ allant d'un sous-ensemble $W$ de $\mathbb{Z}^2$ (ensemble de définition de l'élément structurant) vers $$\mathbb{R}$.
+La définition des opérateurs morphologiques élémentaires devient alors :
+
+* L'**érosion** : $(I_g \ominus E)(z) = \min_{w \in W} \big[ I_g(z+w) - E(w) \big]$.
+
+* La **dilatation** : $(I_g \oplus E)(z) = \max_{w \in W} \big[ f(z-w) + E(w) \big]$.
 
 ![Exemple d'érosion ou de dilatation d'image](img/Chap2_example_erosion_dilatation.png)
 
