@@ -497,7 +497,7 @@ La première commande définit le filtre linéaire (avec ses dimensions, son ker
 Cette méthode ne fonctionne que pour des kernels $3 \times 3$ et $5 \times 5$, qui sont les dimensions les plus classiques.
 Mais **Pillow** possède aussi de nombreuses implémentations de filtres avec des kernel pré-définis.
 
-**OpenCV** possède une méthode _filter2D_ pour l'application d'un filtre linéaire à partir d'un kernel donné, qui est un peu plus flexible.
+**Open-CV** possède une méthode _filter2D_ pour l'application d'un filtre linéaire à partir d'un kernel donné, qui est un peu plus flexible.
 
 Voici quelques exemples d'application de filtre linéaires à notre image d'un _Cynomys ludovicianus_ :
 
@@ -896,13 +896,57 @@ Cet opérateur va "dilater" les zones "claires" de l'image au détriment des zon
 |Mais il s'agit en réalité d'un cas particulier où $E$ est "plan" : tout comme $I_g$ on peut définir $E$ comme une fonction et non comme un ensemble.|
 |Aussi, la différence de signe entre érosion et dilatation n'est qu'une convention.|
 
-Pour ne pas déformer les objets de l'image, tout comme pour l'approche ensembliste, on peut définir l'**ouverture** comme $I_g \circ E = (I_g \ominus E) \oplus E$ et la **fermeture** comme $I_g \bullet E = (I_g \oplus E) \ominus E$.
+Pour ne **pas déformer les objets** de l'image, tout comme pour l'approche ensembliste, on peut définir l'**ouverture** comme $I_g \circ E = (I_g \ominus E) \oplus E$ et la **fermeture** comme $I_g \bullet E = (I_g \oplus E) \ominus E$.
 
+Il existe des implémentations Python des opérateurs morphologiques, dans la bibliothèque **Open-CV**.
+Mettons que nous ayons importé la bibliothèque sous le nom _cv_.
 
+On peut définir un élément structurant grâce à la méthode _getStructuringElement_.
+Voici par exemple la définition d'un cercle de rayon 4 pixels :
+
+~~~
+se = cv.getStructuringElement(cv.MORPH_ELLIPSE,(4,4))
+~~~
+
+Mettons que nous ayons importé une image en nuances de gris _img_ avec Open-CV.
+
+Il est possible de lui appliquer une érosion avec l'élément structurant défini précédemment, en utilisant la méthode _erode_ :
+
+~~~
+img_erosion = cv.erode(img,se)
+~~~
+
+De même, il est possible de lui appliquer une dilatation en utilisant la méthode _dilate_ :
+
+~~~
+img_dilation = cv.dilate(img,se)
+~~~
+
+Pour appliquer une ouverture ou une fermeture à notre image, il est possible de combiner les 2 méthodes, ou d'utiliser une implémentation toute faite avec la méthode _morphologyEx_ :
+
+~~~
+img_opening = cv.morphologyEx(img,cv.MORPH_OPEN,se)
+img_closing = cv.morphologyEx(img,cv.MORPH_CLOSE,se)
+~~~
+
+Voici ce que donne l'application d'une érosion ou d'une dilatation à notre image d'un _Cynomys ludovicianus_, avec pour élément structurant un cercle de diamètre 4 pixels :
 
 ![Exemple d'érosion ou de dilatation d'image](img/Chap2_example_erosion_dilatation.png)
 
+On voit bien que d'un côté les éléments clairs de l'image ont été "érodés", et de l'autre "dilatés".
+Mais on voit aussi que les objets de l'image paraissent déformés.
+
+Voici à présent ce que donne l'application d'une ouverture ou d'une fermeture à cette même image d'un _Cynomys ludovicianus_, toujours avec le même élément structurant :
+
 ![Exemple d'ouverture et de fermeture d'image](img/Chap2_example_opening_closing.png)
+
+On a toujours la diminution des éléments clairs d'unc côté, ou leur augmentation de l'autre, mais cette fois-ci les objets de l'image paraissent moins déformés.
+
+C'est pourquoi l'application classique des opérations d'**ouverture** et de **fermeture** et la **suppression des motifs** "clairs" ou "foncés" de taille **plus petite que la dimension de l'élément structurant**.
+Mais on peut également utiliser l'ouverture et la fermeture pour **extraire** les motifs "clairs" ou "foncés de taille inférieure à la dimension de l'élément structurant.
+C'est ce que l'on appelle les **transformations "top-hat"**.
+
+
 
 ## Détection de contours ou de coins
 
