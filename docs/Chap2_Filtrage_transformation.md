@@ -880,12 +880,25 @@ Elle permet de combler les motifs plus petits que les dimensions de $E$ tout en 
 Pour généraliser les opérations morphologiques à des images en **niveaux de gris**, il faut changer d'approche : on passe d'un approche "ensembliste" à une approche "**fonctionnelle**".
 Une image numérique en niveaux de gris $I_g(z)$ peut être vue comme une **fonction** de $\mathbb{Z}^2$ dans ${0,...,255}$ pour une profondeur de 8 bits, associant à chaque pixel de coordonnées $z=(x,y)$ de l'image une valeur entière entre 0 et 255.
 
-L'**élément structurant** sera alors aussi une **fonction** $E(w)$ allant d'un sous-ensemble $W$ de $\mathbb{Z}^2$ (ensemble de définition de l'élément structurant) vers $$\mathbb{R}$.
 La définition des opérateurs morphologiques élémentaires devient alors :
 
-* L'**érosion** : $(I_g \ominus E)(z) = \min_{w \in W} \big[ I_g(z+w) - E(w) \big]$.
+* L'**érosion** : $(I_g \ominus E)(z) = \min_{e \in E} I_g(z + e)$.
+Ceci revient à donner à chaque pixel de l'image la valeur du **minimum de son voisinage** selon $E$.
+Cet opérateur va "éroder" les zones "claires" de l'image au profit des zones "sombres".
 
-* La **dilatation** : $(I_g \oplus E)(z) = \max_{w \in W} \big[ f(z-w) + E(w) \big]$.
+* La **dilatation** : $(I_g \oplus E)(z) = \max_{e \in E} I_g(z - e)$.
+Ceci revient à donner à chaque pixel de l'image la valeur du **maximum de son voisinage** selon $E$.
+Cet opérateur va "dilater" les zones "claires" de l'image au détriment des zones "sombres".
+
+|Nota Bene|
+|:-|
+|Les formules de l'érosion et de la dilatation données ici pour une image en niveaux de gris sont celles utilisées par beaucoup d'implémentations des opérateurs morphologiques.|
+|Mais il s'agit en réalité d'un cas particulier où $E$ est "plan" : tout comme $I_g$ on peut définir $E$ comme une fonction et non comme un ensemble.|
+|Aussi, la différence de signe entre érosion et dilatation n'est qu'une convention.|
+
+Pour ne pas déformer les objets de l'image, tout comme pour l'approche ensembliste, on peut définir l'**ouverture** comme $I_g \circ E = (I_g \ominus E) \oplus E$ et la **fermeture** comme $I_g \bullet E = (I_g \oplus E) \ominus E$.
+
+
 
 ![Exemple d'érosion ou de dilatation d'image](img/Chap2_example_erosion_dilatation.png)
 
