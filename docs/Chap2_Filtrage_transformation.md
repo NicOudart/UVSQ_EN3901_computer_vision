@@ -873,9 +873,12 @@ Il est possible de combiner ces 2 opérations élémentaires pour définir des o
 Elle permet d'effacer les motifs plus petits que les dimensions de $E$ tout en préservant la taille des autres objets.
 
 * La **fermeture**, souvent notée $\bullet$, est définie comme : $I_b \bullet E = (I_b \oplus E) \ominus E$.
-Elle permet de combler les motifs plus petits que les dimensions de $E$ tout en préservant la taille des autres objets.
+Elle permet de combler les espaces entre les motifs plus petits que les dimensions de $E$ tout en préservant la taille des autres objets.
 
 ![]()
+
+On choisi les **dimensions de l'élément structurant** suivant la **taille des motifs ** visée.
+Sa **forme** (carré, croix, disque) dépend de la **géométrie** des objets de l'image (plutôt lisses, anguleux, ...).
 
 Pour généraliser les opérations morphologiques à des images en **niveaux de gris**, il faut changer d'approche : on passe d'un approche "ensembliste" à une approche "**fonctionnelle**".
 Une image numérique en niveaux de gris $I_g(z)$ peut être vue comme une **fonction** de $\mathbb{Z}^2$ dans ${0,...,255}$ pour une profondeur de 8 bits, associant à chaque pixel de coordonnées $z=(x,y)$ de l'image une valeur entière entre 0 et 255.
@@ -929,7 +932,7 @@ img_opening = cv.morphologyEx(img,cv.MORPH_OPEN,se)
 img_closing = cv.morphologyEx(img,cv.MORPH_CLOSE,se)
 ~~~
 
-Voici ce que donne l'application d'une érosion ou d'une dilatation à notre image d'un _Cynomys ludovicianus_, avec pour élément structurant un cercle de diamètre 4 pixels :
+Voici ce que donne l'application d'une érosion ou d'une dilatation à notre image d'un _Cynomys ludovicianus_, avec pour élément structurant un disque de diamètre 4 pixels :
 
 ![Exemple d'érosion ou de dilatation d'image](img/Chap2_example_erosion_dilatation.png)
 
@@ -943,10 +946,35 @@ Voici à présent ce que donne l'application d'une ouverture ou d'une fermeture 
 On a toujours la diminution des éléments clairs d'unc côté, ou leur augmentation de l'autre, mais cette fois-ci les objets de l'image paraissent moins déformés.
 
 C'est pourquoi l'application classique des opérations d'**ouverture** et de **fermeture** et la **suppression des motifs** "clairs" ou "foncés" de taille **plus petite que la dimension de l'élément structurant**.
-Mais on peut également utiliser l'ouverture et la fermeture pour **extraire** les motifs "clairs" ou "foncés de taille inférieure à la dimension de l'élément structurant.
+
+Mais on peut également utiliser l'ouverture et la fermeture pour **extraire les motifs** "clairs" ou "foncés de taille inférieure à la dimension de l'élément structurant.
 C'est ce que l'on appelle les **transformations "top-hat"**.
 
+Il existe 2 types de transformations "top-hat" :
 
+* La **top-hat blanche** correspond à l'opération $I_g - I_g \circ E$.
+Elle permet de faire ressortir les motifs "clairs" plus petits que $E$.
+
+* La **top-hat noire** correspond à l'opération $I_g \bullet E - I_g$.
+Elle permet de faire ressortir les motifs "sombres" plus petits que $E$.
+
+Ces transformations sont souvent utilisées pour **faire ressortir des petits motifs "clairs" ou "foncés"** dans des images.
+Par exemple, en photographie astronomique pour faire ressortir certaines étoiles, ou en photographie médicale pour faire ressortir les vaisseaux sanguins.
+
+Pour appliquer ces opérations sous Python, on peut une fois de plus utiliser la méthode _morphologyEx_ de **Open-CV** :
+
+~~~
+img_white_top_hat = cv.morphologyEx(img,cv.MORPH_TOPHAT,se)
+img_black_top_hat = cv.morphologyEx(img,cv.MORPH_BLACKHAT,se)
+~~~
+
+Voici un exemple d'application de la transformée "top-hat" noire à notre image d'une mosaïque représentant un _Lagidium peruanum_ :
+
+![Exemple de transformation top-hat noire d'une image](img/Chap2_example_black_top_hat.png)
+
+On a choisi ici comme élément structurant un disque de diamètre 10 ou 25 pixels.
+La transformation top-hat noire permet de faire ressortir les espaces entre les carreaux de la mosaïque, qui sont plutôt sombres. 
+Avec un diamètre de 10 on fait ressortir uniquement les fins espaces entre carreaux, avec un diamètre de 25 on fait également ressortir les contours plus épais de la mosaïque.
 
 ## Détection de contours ou de coins
 
