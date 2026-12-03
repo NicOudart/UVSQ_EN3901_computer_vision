@@ -1113,6 +1113,18 @@ On observe bien ici que **le choix de $\sigma$ est un compromis** entre détecte
 
 ### Filtre de Harris
 
+Lorsque l'on veut faire de la reconnaissance puis du suivi d'objets dans des images, il est parfois plus simple de se concentrer sur certains points d'intérêt plutôt que sur la totalité des contours des objets.
+En particulier, on va chercher ce que l'on appelle les "**coins**" d'un objet.
+
+Si un "contour" est une zone de l'image suivant une ligne où la valeur des pixels change brusquement dans une direction, un "coin" est un point de l'image autour duquel **la valeur des pixels change brusquement dans plusieurs directions**.
+
+Une méthode classique pour détecter les coins d'une image est le **filtre de Harris**.
+Tout comme le filtre de Canny, il s'agit d'une chaîne de traitement se basant sur un filtrage de Sobel, dans le but de détecter des points pour lesquels le gradient de valeur des pixels est fort dans toutes les directions.
+
+Voici les différentes étapes de cette chaîne de traitement :
+
+*
+
 ![Exemple de filtrage de Harris et détection de coins d'une image](img/Chap2_example_Harris_filter.png)
 
 ## Détection de forme
