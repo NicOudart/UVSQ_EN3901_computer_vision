@@ -992,6 +992,7 @@ Cette section vous introduira 3 méthodes de **détection de contours** de base 
 Nous avons vu dans la section sur le filtrage linéaire que les **filtres de Sobel** étaient une méthode classique pour la détection de contours.
 
 Comme mentionné précédemment, il s'agit de **2 filtres linéaires** $G_x$ et $G_y$, le premier réalisant une **dérivation horizontale** combinée à un **lissage vertical**, et le second réalisant une **dérivation verticale** combinée à un **lissage horizontal**.
+L'idée est qu'aux bords d'un objet, il y a un **fort gradient** des valeurs des pixels, qui se traduit par une **dérivée forte**.
 
 On rappelle ici la définition de $G_x$ et $G_y$ :
 
@@ -1011,21 +1012,23 @@ $G_y =
 
 $G_x$ permet de faire ressortir les **contours horizontaux**, et $G_y$ les **contours verticaux**.
 
-On peut choisir de combiner les 2 informations afin de faire ressortir les contours d'une image numérique $I$ de manière générale, avec :
+On peut choisir de combiner les 2 informations afin de faire ressortir les contours d'une image numérique $I$ de manière générale.
+
+Tout d'abord, on peut calculer la **magnitude** avec :
 
 $\sqrt{(I \circledast G_x)^2+(I \circledast G_y)^2}$
 
 Par défaut, c'est souvent le résultat de cette opération qui est appelée "filtrage de Sobel".
 Il est alors possible d'y appliquer un **seuil** pour définir les pixels qui seront considérés comme des contours ou non.
 
-On peut également utiliser ces informations pour étudier la direction du gradient au niveau des contours, avec :
+On peut également utiliser ces informations pour étudier la **direction du gradient** au niveau des contours, avec :
 
 $\arctan(I \circledast G_x , I \circledast G_y)$
 
 Il existe une implémentation Python du filtrage de Sobel, dans la bibliothèque **Scikit-image**, sous la forme d'une méthode _filters.sobel_.
 
-Mettons que nous avons importé le module _filters_ de Scikit-image, et ainsi qu'une image sous le nom _img_.
-Il suffit d'utiliser la commande suivante pour appliquer le filtrage de Sobel à cette image.
+Mettons que nous avons importé le module _filters_ de Scikit-image, ainsi qu'une image sous le nom _img_.
+Il suffit d'utiliser la commande suivante pour appliquer le filtrage de Sobel à cette image, et récupérer la magnitude :
 
 ~~~
 img_sobel = filters.sobel(img)
@@ -1035,8 +1038,10 @@ Voici le résultat du filtrage de Sobel appliqué à notre image d'une mosaïque
 
 ![Exemple de filtrage de Sobel d'une image](img/Chap2_example_Sobel_filter.png)
 
+On affiche ici uniquement la magnitude obtenue à partir de $G_x$ et $G_y$.
+
 On voit bien ressortir les contours des carreaux de la mosaïque.
-On pourrait facilement appliquer un seuil pour récupérer ces contours.
+On pourrait facilement appliquer un seuil sur la magnitude pour récupérer ces contours.
 
 Cependant, les filtres de Sobel présentent de gros désavantages :
 
@@ -1057,14 +1062,54 @@ Voici les différentes étapes de cette chaîne de traitement :
 
 * Un **lissage gaussien** est appliqué à l'image, sous la forme d'un filtre linéaire de kernel :
 
-$H[i,j] = $
+$H[i,j] = \frac{1}{2\pi\sigma^{2}} \exp\left(-\frac{(i-(k+1))^{2} + (j-(k+1))^{2}}{2\sigma^{2}}\right)$ pour $1 \leq i,j \leq (2k+1)$
 
-Cette étape permet de réduire la sensibilité au bruit de la méthode.
+avec $2k+1$ la dimension du kernel, et $\sigma$ l'écart-type de la gaussienne utilisée.
+
+Cette étape permet de **réduire la sensibilité** au bruit de la méthode.
 Plus $\sigma$ est grand, plus le bruit sera attenué, mais moins de détails seront détectables.
 
-*
+* Un **filtrage de Sobel** est appliqué à l'image lissée, pour faire ressortir les contours.
+
+On récupère $G_x$ et $G_y$ afin de pouvoir déterminer à la fois la magnitude et la direction du gradient.
+
+* Une **suppression des non-maxima** : la valeur de chaque pixel après filtrage de Sobel est comparée à ses 2 voisins dans la direction du gradient.
+Si le pixel n'est pas un maximum local, sa valeur deviendra 0.
+
+Ainsi, on s'assure que les contours obtenus fassent bien 1 pixel d'épaisseur.
+
+* Un **double seuil** est appliqué aux pixels non-nuls :
+
+Si la valeur du pixel est supérieure au seuil haut, alors il est considéré comme "contour fort" et est mis à 1.
+Si la valeur du pixel est inférieure au seuil bas, alors il est mis à 0.
+
+Si la valeur du pixel est entre les 2 seuils, alors il est considéré comme "contour faible".
+Un contour faible sera mis à 1 s'il a un contour fort parmis ses 8 voisins.
+Sinon, il sera mis à 0.
+
+De cette manière, on récupère des contours sans discontinuités.
+
+Voici une illustration de la chaîne de traitement du filtre de Canny :
+
+![Chaîne de traitement du filtre de Canny](img/Chap2_Canny_filter.png)
+
+Il existe une implémentation Python du filtre de Canny, dans la bibliothèque **Scikit-image**, sous la forme d'une méthode _feature.canny_.
+L'utilisateur peut jouer sur la valeur de $\sigma$ du filtre de lissage gaussien, la taille du kernel est adaptée automatiquement.
+
+Mettons que nous avons importé le module _feature_ de Scikit-image, ainsi qu'une image sous le nom _img_.
+Il suffit d'utiliser la commande suivante pour appliquer le filtre de Canny à cette image, avec $\sigma = 3$ :
+
+~~~
+img_canny = feature.canny(img,sigma=3)
+~~~
+
+Il est à noter que _img canny_ contiendra un tableau de booléens de même dimensions que l'image, les "True" correspondant aux contours détectés.
+
+Voici le résultat du filtre de Canny appliqué à notre image d'une mosaïque représentant un _Lagidium peruanum_, pour un lissage gaussien de $\sigma = 2$ et $3$ :
 
 ![Exemple de filtrage de Canny d'une image](img/Chap2_example_Canny_filter.png)
+
+On observe bien ici que **le choix de $\sigma$ est un compromis** entre détecter tous les contours recherchés et éviter de prendre du "bruit" pour des contours.
 
 ### Filtre de Harris
 
