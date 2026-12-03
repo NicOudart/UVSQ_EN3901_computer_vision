@@ -875,8 +875,6 @@ Elle permet d'effacer les motifs plus petits que les dimensions de $E$ tout en p
 * La **fermeture**, souvent notée $\bullet$, est définie comme : $I_b \bullet E = (I_b \oplus E) \ominus E$.
 Elle permet de combler les espaces entre les motifs plus petits que les dimensions de $E$ tout en préservant la taille des autres objets.
 
-![]()
-
 On choisi les **dimensions de l'élément structurant** suivant la **taille des motifs ** visée.
 Sa **forme** (carré, croix, disque) dépend de la **géométrie** des objets de l'image (plutôt lisses, anguleux, ...).
 
@@ -892,6 +890,14 @@ Cet opérateur va "éroder" les zones "claires" de l'image au profit des zones "
 * La **dilatation** : $(I_g \oplus E)(z) = \max_{e \in E} I_g(z - e)$.
 Ceci revient à donner à chaque pixel de l'image la valeur du **maximum de son voisinage** selon $E$.
 Cet opérateur va "dilater" les zones "claires" de l'image au détriment des zones "sombres".
+
+Voici une illustration de l'opération d'érosion, appliquée avec un élément structurant de type "croix" de dimensions $3 \times 3$ :
+
+![Animation de l'érosion d'une image](img/Chap2_erosion.gif)
+
+Et voici une illustration de l'opération de dilatation, appliquée avec un élément structurant de type "croix" de dimensions $3 \times 3$ :
+
+![Animation de la dilatation d'une image](img/Chap2_dilatation.gif)
 
 |Nota Bene|
 |:-|
