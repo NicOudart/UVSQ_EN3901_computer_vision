@@ -865,8 +865,6 @@ Son nom vient du fait qu'elle a tendance à "éroder" les objets de l'image.
 * La **dilatation**, souvent notée $\oplus$, est définie comme : $I_b \oplus E = \left\{ z \in \mathbb{Z}^2 \;\middle|\; \check{E}_z \cap I_b \neq \emptyset \right\}$.
 Son nom vient du fait qu'elle a tendance à "dilater" les objets de l'image.
 
-![]()
-
 Il est possible de combiner ces 2 opérations élémentaires pour définir des opérations plus complexes :
 
 * L'**ouverture**, souvent notée $\circ$, est définie comme : $I_b \circ E = (I_b \ominus E) \oplus E$.
@@ -984,11 +982,87 @@ Avec un diamètre de 10 on fait ressortir uniquement les fins espaces entre carr
 
 ## Détection de contours ou de coins
 
-### Filtre de Sobel
+En vision par ordinateur, il est très classique de vouloir **détecter les objets présents dans une image**, afin de pouvoir les identifier et les suivres d'une image sur l'autre.
+Dans ce but, on va chercher à délimiter les **contours** des objets dans une image.
+
+Cette section vous introduira 3 méthodes de **détection de contours** de base en traitement d'images.
+
+### Filtres de Sobel
+
+Nous avons vu dans la section sur le filtrage linéaire que les **filtres de Sobel** étaient une méthode classique pour la détection de contours.
+
+Comme mentionné précédemment, il s'agit de **2 filtres linéaires** $G_x$ et $G_y$, le premier réalisant une **dérivation horizontale** combinée à un **lissage vertical**, et le second réalisant une **dérivation verticale** combinée à un **lissage horizontal**.
+
+On rappelle ici la définition de $G_x$ et $G_y$ :
+
+$G_x = 
+\begin{pmatrix}
+-1 & 0 & 1 \\
+-2 & 0 & 2 \\
+-1 & 0 & 1 \\
+\end{pmatrix}$
+
+$G_y = 
+\begin{pmatrix}
+-1 & -2 & -1 \\
+0 & 0 & 0 \\
+1 & 2 & 1 \\
+\end{pmatrix}$
+
+$G_x$ permet de faire ressortir les **contours horizontaux**, et $G_y$ les **contours verticaux**.
+
+On peut choisir de combiner les 2 informations afin de faire ressortir les contours d'une image numérique $I$ de manière générale, avec :
+
+$\sqrt{(I \circledast G_x)^2+(I \circledast G_y)^2}$
+
+Par défaut, c'est souvent le résultat de cette opération qui est appelée "filtrage de Sobel".
+Il est alors possible d'y appliquer un **seuil** pour définir les pixels qui seront considérés comme des contours ou non.
+
+On peut également utiliser ces informations pour étudier la direction du gradient au niveau des contours, avec :
+
+$\arctan(I \circledast G_x , I \circledast G_y)$
+
+Il existe une implémentation Python du filtrage de Sobel, dans la bibliothèque **Scikit-image**, sous la forme d'une méthode _filters.sobel_.
+
+Mettons que nous avons importé le module _filters_ de Scikit-image, et ainsi qu'une image sous le nom _img_.
+Il suffit d'utiliser la commande suivante pour appliquer le filtrage de Sobel à cette image.
+
+~~~
+img_sobel = filters.sobel(img)
+~~~
+
+Voici le résultat du filtrage de Sobel appliqué à notre image d'une mosaïque représentant un _Lagidium peruanum_ :
 
 ![Exemple de filtrage de Sobel d'une image](img/Chap2_example_Sobel_filter.png)
 
+On voit bien ressortir les contours des carreaux de la mosaïque.
+On pourrait facilement appliquer un seuil pour récupérer ces contours.
+
+Cependant, les filtres de Sobel présentent de gros désavantages :
+
+* Pour récupérer les contours, on doit **choisir un seuil pour toute une image**, et choisir un compromis entre vraies et fausses détections n'est pas toujours évident.
+
+* **Rien de garanti que les contours feront 1 pixel d'épaisseur**, ce qui n'est pas pratique pour définir exactement les frontières d'un objet dans l'image.
+
+* La méthode est assez **sensible au bruit** dans l'image.
+
+C'est pourquoi on utilise plus souvent le **filtre de Canny**, qui améliore le filtrage de Sobel.
+
 ### Filtre de Canny
+
+Les filtres de Sobel sont de simples filtrages linéaires d'une image, dans le but de faire ressortir les contours des objets.
+Le **filtre de Canny** est une **chaîne de traitement** complète permettant d'extraire les contours d'une image en se basant sur le filtrage de Sobel.
+
+Voici les différentes étapes de cette chaîne de traitement :
+
+* Un **lissage gaussien** est appliqué à l'image, sous la forme d'un filtre linéaire de kernel :
+
+$H[i,j] = $
+
+Cette étape permet de réduire la sensibilité au bruit de la méthode.
+Plus $\sigma$ est grand, plus le bruit sera attenué, mais moins de détails seront détectables.
+
+*
 
 ![Exemple de filtrage de Canny d'une image](img/Chap2_example_Canny_filter.png)
 
