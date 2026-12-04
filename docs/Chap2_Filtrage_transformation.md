@@ -1169,21 +1169,53 @@ On récupère 3 matrices $G_x^2$, $G_y^2$ et $G_x G_y$, qui nous servirons à es
 
 Ce filtrage correspond à la fenêtre $w$ définie précédemment.
 
-* Pour chaque pixel, on génère le tenseur de structure $T$ à partir des 3 matrices filtrées.
+* Pour chaque pixel, on génère le **tenseur de structure** $T$ à partir des 3 matrices filtrées.
 
 On considère ici que Sobel nous donne une bonne approximation du gradient dans l'image.
 
-* Pour chaque $T$ on détermine les valeurs propres $\lambda_1$ et $\lambda_2$ de $T$, et on calcule le score suivant :
+* Pour chaque $T$ on détermine les **valeurs propres** $\lambda_1$ et $\lambda_2$ de $T$, et on calcule le **score** suivant :
 
 $R = \lambda_1 \lambda_2 - k (\lambda_1 + \lambda_2)^2$
 
 avec $k$ un coefficient à définir (en général on choisi empiriquement $k$ de l'ordre de 0.05).
 
-* On applique un seuil aux valeurs de $R$ obtenues pour les différents pixels de l'image.
+* On applique un **seuil aux valeurs de $R$** obtenues pour les différents pixels de l'image.
 
+Si $R>>0$ on va considérer que le pixel correspondant est un "coin".
 
+Il existe une implémentation Python du filtre de Harris, dans la bibliothèque **Scikit-image**, sous la forme de 2 méthodes _feature.corner harris_ et _feature.corner peaks_.
+
+Mettons que nous avons importé le module _feature_ de Scikit-image, ainsi qu'une image sous le nom _img_.
+
+La méthode _feature.corner harris_ permet de récupérer le score $R$ obtenu pour chaque pixel de _img_, en choisissant une valeur de $\sigma$ pour la pondération gaussienne, et de $k$ pour le calcul de $R$ :
+
+~~~
+r_score.corner_harris(img, method='k', k=0.05, sigma=1)
+~~~
+
+Ensuite, la méthode _feature.corner peaks_ permet d'appliquer un seuil au score $R$ pour récupérer les coordonnées des "coins" détectés.
+Il est même possible de définir une distance minimale entre les "coins" :
+
+~~~
+corners = feature.corner_peaks(r_score,min_distance=16,threshold_rel=0.1)
+~~~
+
+Voici le résultat du filtre de Harris appliqué à notre image d'une mosaïque représentant un _Lagidium peruanum_ (les paramètres utilisés sont ceux de nos exemples de commandes Python):
 
 ![Exemple de filtrage de Harris et détection de coins d'une image](img/Chap2_example_Harris_filter.png)
+
+L'image du milieu montre les valeurs du score $R$ obtenues pour cette image.
+On voit que les zones "plates" correspondent à $R=0$, les contours à $R<<0$, et les coins à $R>>0$.
+C'est bien le résultat attendu.
+
+L'image de droite montre les "coins" retenus par la chaîne de traitement.
+On peut apprécier le fait que la quasi-intégralité des détections correspondent bien à des coins des carreaux de la mosaïque.
+
+|Nota Bene|
+|:-|
+|La détection et le suivi de "coins" est couramment utilisée en robotique, pour ce que l'on appelle "l'odométrie visuelle".|
+|Le principe ? Déterminer le déplacement d'un robot dans son environnement à partir de la position des "coins" dans des images successives de ses caméras.|
+|C'est par exemple ainsi que fonctionne la navigation des rovers martiens.|
 
 ## Détection de forme
 
