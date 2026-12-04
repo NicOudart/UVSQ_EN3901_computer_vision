@@ -1121,9 +1121,67 @@ Si un "contour" est une zone de l'image suivant une ligne où la valeur des pixe
 Une méthode classique pour détecter les coins d'une image est le **filtre de Harris**.
 Tout comme le filtre de Canny, il s'agit d'une chaîne de traitement se basant sur un filtrage de Sobel, dans le but de détecter des points pour lesquels le gradient de valeur des pixels est fort dans toutes les directions.
 
-Voici les différentes étapes de cette chaîne de traitement :
+Le filtre de Harris se base sur l'idée suivante.
 
-*
+Pour étudier les variations locales de la valeur des pixels autour d'un point, on définit la fonction suivante pour une petit décalage $(\Delta x, \Delta y)$ autour de $(x,y)$ :
+
+$E(\Delta x,\Delta y) = \sum_{(x,y)} w(x,y) \bigl[I(x + \Delta x , y + \Delta y) - I(x,y)\bigr]^2$
+
+avec $w$ une fenêtre de pondération, souvent choisie gaussienne.
+
+Si $E$ est grande dans toutes les directions, alors on considère que le pixel de coordonnées $(x,y)$ **est un coin de l'image**.
+
+En supposant le décalage $(\Delta x, \Delta y)$, on peut réaliser le développement de Taylor suivant au 1er ordre :
+
+$I(x + \Delta x , y + \Delta y) \approx I(x,y) + I_x(x,y) \Delta x + I_y(x,y) \Delta y$
+
+avec $I_x$ et $I_y$ les gradients horizontaux et verticaux de l'image.
+
+D'où l'approximation suivante :
+
+$E(\Delta x,\Delta y) \approx \sum_{(x,y)} w(x,y) \bigl[I_x(x,y) \Delta x + I_y(x,y) \Delta y\bigr]^2$
+
+Qui peut s'écrire sous la forme matricielle :
+
+$E(u,v) \approx \begin{pmatrix} \Delta x & \Delta y \end{pmatrix} T \begin{pmatrix} \Delta x \\ \Delta y \end{pmatrix}$
+
+avec $T = \sum_{(x,y)} w(x,y)
+\begin{pmatrix}
+I_x^2 & I_x I_y \\
+I_x I_y & I_y^2
+\end{pmatrix}$
+appelé "**tenseur de structure**", qui est une sorte de matrice d'autocorrelation locale de l'image.
+
+Les **2 valeurs propres** $\lambda_1$ et $\lambda_2$ de $T$ permettent de caractériser la **répartition du gradient** selon la direction, de manière invariante en rotation.
+Suivant les valeurs relatives de $\lambda_1$ et $\lambda_2$, un considèrera que le pixel de coordonnées $(x,y)$ correspond à une zone plate, un contour ou un coin :
+
+![Interprération des valeurs propres du tenseur de structure](img/Chap2_Harris_filter_eigenvalues.png)
+
+Le but de la chaîne de traitement du filtre de Harris sera donc de déterminer le tenseur de structure $T$ afin d'en interpréter les valeurs propres.
+
+Voici les différentes étapes de la chaîne de traitement du filtre de Harris :
+
+* Un **filtrage de Sobel** est appliqué à l'image pour obtenir $G_x$ et $G_y$.
+
+On récupère 3 matrices $G_x^2$, $G_y^2$ et $G_x G_y$, qui nous servirons à estimer $T$.
+
+* On applique une **pondération gaussienne** à chacune des 3 matrices, sous la forme d'un filtrage linéaire avec un kernel gaussien d'écart-type $\sigma$.
+
+Ce filtrage correspond à la fenêtre $w$ définie précédemment.
+
+* Pour chaque pixel, on génère le tenseur de structure $T$ à partir des 3 matrices filtrées.
+
+On considère ici que Sobel nous donne une bonne approximation du gradient dans l'image.
+
+* Pour chaque $T$ on détermine les valeurs propres $\lambda_1$ et $\lambda_2$ de $T$, et on calcule le score suivant :
+
+$R = \lambda_1 \lambda_2 - k (\lambda_1 + \lambda_2)^2$
+
+avec $k$ un coefficient à définir (en général on choisi empiriquement $k$ de l'ordre de 0.05).
+
+* On applique un seuil aux valeurs de $R$ obtenues pour les différents pixels de l'image.
+
+
 
 ![Exemple de filtrage de Harris et détection de coins d'une image](img/Chap2_example_Harris_filter.png)
 
