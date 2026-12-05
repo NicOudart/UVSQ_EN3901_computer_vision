@@ -1127,9 +1127,11 @@ Pour étudier les variations locales de la valeur des pixels autour d'un point, 
 
 $E(\Delta x,\Delta y) = \sum_{(x,y)} w(x,y) \bigl[I(x + \Delta x , y + \Delta y) - I(x,y)\bigr]^2$
 
-avec $w$ une fenêtre de pondération, souvent choisie gaussienne.
+Il s'agit de la **somme des différences au carré** entre 2 fenêtres sur l'image de centres $(x,y)$ et $(\Delta x , \Delta y)$, avec une pondération $w$ souvent choisie gaussienne.
 
 Si $E$ est grande dans toutes les directions, alors on considère que le pixel de coordonnées $(x,y)$ **est un coin de l'image**.
+
+![Principe de la détection de coins de Harris](img/Chap2_Harris_corner_detection.gif)
 
 En supposant le décalage $(\Delta x, \Delta y)$, on peut réaliser le développement de Taylor suivant au 1er ordre :
 
@@ -1207,6 +1209,10 @@ Voici le résultat du filtre de Harris appliqué à notre image d'une mosaïque 
 L'image du milieu montre les valeurs du score $R$ obtenues pour cette image.
 On voit que les zones "plates" correspondent à $R=0$, les contours à $R<<0$, et les coins à $R>>0$.
 C'est bien le résultat attendu.
+
+|Nota Bene|
+|:-|
+|On remarque ici que le filtre de Harris peut aussi bien servir à détecter les contours d'une image que ses coins.|
 
 L'image de droite montre les "coins" retenus par la chaîne de traitement.
 On peut apprécier le fait que la quasi-intégralité des détections correspondent bien à des coins des carreaux de la mosaïque.
