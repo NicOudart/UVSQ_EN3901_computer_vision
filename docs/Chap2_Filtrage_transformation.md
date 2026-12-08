@@ -1023,7 +1023,7 @@ Il est alors possible d'y appliquer un **seuil** pour définir les pixels qui se
 
 On peut également utiliser ces informations pour étudier la **direction du gradient** au niveau des contours, avec :
 
-$\arctan(I \circledast G_x , I \circledast G_y)$
+$atan2(I \circledast G_x , I \circledast G_y)$
 
 Il existe une implémentation Python du filtrage de Sobel, dans la bibliothèque **Scikit-image**, sous la forme d'une méthode _filters.sobel_.
 
@@ -1225,16 +1225,113 @@ On peut apprécier le fait que la quasi-intégralité des détections correspond
 
 ## Détection de forme
 
+En vision par ordinateur, une fois obtenus les contours des différents objets d'une image, il est classique de vouloir **détecter des formes** parmis ces objets (lignes, cercles, arcs, polygônes, ...) afin d'en **récupérer les propriétés** (position, orientation, dimensions, ...).
+C'est une opération d'autant plus **complexe** que la forme recherchée a une définition complexe, et dans la nature les lignes droites, les cercles ou les polygônes parfaits n'existent pas.
+
+Si la forme recherchée peut être **définie géométriquement** de manière simple, on utilise couramment la **transformée de Hough**.
+
 ### La transformée de Hough
+
+Dans sa forme originelle, la transformée de Hough a été conçue pour **détecter les lignes** dans les contours d'une image.
+
+Si on considère une image numérique comme un **plan 2D** d'axe vertical $x$ et d'axe horizontal $y$, une ligne dans les contours de cette image peut être définie comme une **droite affine** de pente $\alpha$ et d'ordonnée à l'origine $\beta$, selon la formule : $y = \alpha x + \beta$.
+
+Le problème de cette définition est qu'elle ne permet pas de représenter une ligne verticale, sa pente serait indéfinie.
+C'est pourquoi dans le cadre de la transformée de Hough, on utilise la représentation suivante :
+
+$r = x cos(\theta) + y sin(\theta)$
+
+avec $r$ la **distance minimale** entre la droite et l'**origine** du plan (défini arbitrairement pour une image), et $\theta$ l'**angle** entre l'**axe horizontal** et l'axe allant de l'**origine** au **point de la droite le plus proche de l'origine**.
+
+Pour déterminer les paramètres $(r,\theta)$ d'une droite, il suffit de connaitre les coordonnées de 2 points $(x_1,y_1)$ et $(x_2,y_2)$ passant par cette droite :
+
+$r = \frac{x_2 y_1 - x_1 y_2}{\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}}$
+
+$\theta = atan2(x_2-x_1,y_1-y_2)$
+
+Or, 2 points sont rarement suffisants pour identifier correctement une ligne dans une image.
+En effet, une ligne droite parfaite n'existe pas dans la nature, et par conséquent la droite n'est qu'un modèle idéalisé des lignes d'une image, qui sont "bruitées".
+
+Le principe de la transformée de Hough va être de déterminer $(r,\theta)$ **pour chaque couple de points** des contours d'une image, puis de rechercher les valeurs de $(r,\theta)$ **qui reviennent le plus**.
+
+Voici l'algorithme détaillé de la transformée de Hough :
+
+* On applique une méthode de **détection de contours** à l'image (par exemple le filtre de Canny).
+
+On récupère alors les coordonnées des pixels identifiés comme "contours".
+
+* On initialise une matrice 2D remplie de zéros que l'on appellera "**accumulateur**".
+
+Les axes de cette matrice correspondront aux valeurs de $r$ et de $theta$ possibles pour modéliser une ligne sur notre image.
+La "**résolution**" de notre accumulateur en $r$ et $\theta$, c'est-à-dire son nombre de lignes et de colonnes, définira avec quelle précision on estimera les paramètres des lignes de l'image. 
+
+* **Pour tous les couples possibles** de pixels "contours", on calcule $(r,\theta)$ de **la droite passant par les 2 points**.
+
+Aux coordonnées dans l'accumulateur correspondant au $(r,\theta)$ de chaque droite, on ajoute 1.
+
+* On récupère les **pics dans l'accumulateur**.
+
+En effet, on considère que si une ligne existe vraiment dans l'image, alors de nombreux couples de pixels "contours" donneront le même $(r,\theta)$.
+Un pic apparaitra donc aux coordonnées correspondantes dans l'accumulateur.
+En récupérant les pics, on récupère donc les paramètres des lignes détectées par la transformée de Hough.
+
+Pour effectuer cette recherche de pics, on va en général chercher les **maxima locaux**, puis leur appliquer un **seuil** pour ne garder que les pics "significatifs".
+On pourra ajouter d'autres critères, comme une distance minimale entre les pics dans l'accumulateur.
+
+|Nota Bene|
+|:-|
+|Le choix de la résolution de l'accumulateur est affaire de compromis :|
+|Une résolution trop large donnera de mauvaises estimations de $r$ et $\theta$, une résolution trop fine sera plus sensible au bruit et on risquera de donner plusieurs pics rapprochés au lieu d'un seul pour une même ligne.|
+|Le choix du seuil dans la recherche de pics dans l'accumulateur est aussi affaire de compromis :|
+|Un seuil trop élevé et on risque de manquer des lignes de l'image, un seuil trop faible et on risque les fausses détections.|
+
+Il existe une implémentation de la transformée de Hough sous Python, dans la bibliothèque **Scikit-image**, sous la forme de 2 méthodes _transform.hough_line_ et _transform.hough_line_peaks_.
+
+Mettons que nous avons importé le module _transform_ de Scikit-image, ainsi qu'une image sous le nom _img_.
+
+La méthode _hough line_ retourne l'accumulateur _accu_ et ses axes _r axis_ et _theta axis_ obtenus pour des contours _edges_ tels que retournés par le filtre de Canny vu précédemment :
+
+~~~
+edges = feature.canny(gray,sigma=2)
+
+accu, theta_axis, r_axis = transform.hough_line(edges)
+~~~
+
+Avec cette implémentation, on peut paramétrer la résolution en $\theta$ de l'accumulateur, mais pas sa résolution en $r$.
+
+La méthode _hough line peaks_ permet de récupérer les paramètres $r$ et $\theta$ des lignes détectées comme des pics dans l'accumulateur _accu_, ainsi que le nombre de _votes_ correspondant dans l'accumulateur :
+
+~~~
+votes, theta, r = transform.hough_line_peaks(accu, theta_axis, r_axis, num_peaks=1)
+~~~
+
+Le paramètre _num peaks_ permet à l'utilisateur de spécifier le nombre de lignes à détecter dans l'image.
+
+Voici l'application de ces méthodes à notre image d'un _Ochotona princeps_ (les paramètres utilisés sont ceux de nos exemples de commandes Python):
 
 ![Exemple de détection de lignes par transformée de Hough](img/Chap2_example_hough_transform_lines_detection.png)
 
+Sur cette image, une roche au premier plan masque une partie de l'animal. 
+Le bord de cet objet 
+
 ![Exemple d'accumulateur de transformée de Hough pour des lignes](img/Chap2_example_hough_transform_lines_detection_accumulator.png)
 
+|Nota Bene|
+|:-|
+|La transformée de Hough implique de déterminer la droite passant par chaque couple de points possible dans les contours d'une image.|
+|On en déduit que la **complexité** de cet algorithme **augmente avec le carré du nombre de points**, ce qui le rend parfois difficile à appliquer en pratique.|
+|Pour cette raison, on utilise souvent la version "**aléatoire**" de l'algorithme : au lieu de tester tous les couples de points possibles, on en sélectionne un **tirage aléatoire** suffisamment représentatif.|
+
 ### Adaptation aux cercles
+
+
 
 ![Exemple de détection de cercles par transformée de Hough](img/Chap2_example_hough_transform_circles_detection.png)
 
 ![Exemple d'accumulateur de transformée de Hough pour des cercles](img/Chap2_example_hough_transform_circles_detection_accumulator.png)
 
-### Généralisation
+|Nota Bene|
+|:-|
+|De la même manière que nous l'avons adaptée aux cercles, la transformée de Hough peut être **généralisée** à n'importe quelle forme ayant une définition géométrique.|
+|Cependant, plus cette définition a de paramètres, et **plus l'accumulateur sera de dimension élevée**.|
+|Par exemple, si un accumulateur 2D était suffisant pour des lignes (2 paramètres), il a fallu un accumulateur 3D pour des cercles (3 paramètres).|
