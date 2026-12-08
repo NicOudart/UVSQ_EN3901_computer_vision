@@ -6,8 +6,8 @@
 
 ## Les réseaux de neurones (NN)
 
-## Le Perceptron Multi-Couche (MLP)
-
 ## Les Réseaux de Neurones Convolutifs (CNN)
+
+## Architectures classiques
 
 ## Exemples d'application
