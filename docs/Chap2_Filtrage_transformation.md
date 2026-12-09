@@ -1243,7 +1243,7 @@ $\rho = x cos(\theta) + y sin(\theta)$
 
 avec $\rho$ la **distance minimale** entre la droite et l'**origine** du plan (défini arbitrairement pour une image), et $\theta$ l'**angle** entre l'**axe horizontal** et l'axe allant de l'**origine** au **point de la droite le plus proche de l'origine**.
 
-Pour déterminer les paramètres $(\rho,\theta)$ d'une droite, il suffit de connaitre les coordonnées de 2 points $(x_1,y_1)$ et $(x_2,y_2)$ passant par cette droite :
+Pour déterminer les paramètres $(\rho,\theta)$ d'une droite, il suffit de connaitre les coordonnées de **2 points** $(x_1,y_1)$ et $(x_2,y_2)$ passant par cette droite :
 
 $\rho = \frac{x_2 y_1 - x_1 y_2}{\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}}$
 
@@ -1344,6 +1344,30 @@ Vous pouvez essayer d'augmenter le paramètre _num peaks_ de _transform.hough li
 |Pour cette raison, on utilise souvent la version "**aléatoire**" de l'algorithme : au lieu de tester tous les couples de points possibles, on en sélectionne un **tirage aléatoire** suffisamment représentatif.|
 
 ### Adaptation aux cercles
+
+Si la transformée de Hough a été initialement conçue pour la détection de lignes, on peut facilement l'adapter à la **détection de cercles** dans les contours d'une image.
+
+En considérant toujours une image numérique comme un **plan 2D** d'axe vertical $x$ et d'axe horizontal $y$, un cercle de **rayon** $\omega$ et de **centre** de coordonnées $(x_0,y_0)$ dans les contours de cette image peut être défini par la formule : $(x-x_0)^2+(y-y_0)^2 = \omega^2$.
+
+Un cercle est donc caractérisé par 3 paramètres $(x_0,y_0,\omega)$.
+On en déduit que pour identifier un cercle, il faut les coordonnées d'au moins **3 points** $(x_1,y_1)$, $(x_2,y_2)$ et $(x_3,y_3)$, non alignés, passant par ce cercle.
+Voici les formules :
+
+$x_0 = \frac{(x_1^2+y_1^2)(y_2-y_3)+(x_2^2+y_2^2)(y_3-y_1)+(x_3^2+y_3^2)(y_1-y_2)}{2\left[x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\right]}$
+
+$y_0 = \frac{(x_1^2+y_1^2)(x_3-x_2)+(x_2^2+y_2^2)(x_1-x_3)+(x_3^2+y_3^2)(x_2-x_1)}{2\left[x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\right]}$
+
+$\omega = \sqrt{(x_1-x_0)^2+(y_1-y_0)^2}$
+
+On adapte donc la transformée de Hough aux cercles de la manière suivante :
+
+* L'**accumulateur** n'est plus en 2D mais **en 3D**, avec un axe pour $\omega$, un axe pour $x_0$ et un axe pour $y_0$.
+
+* On ne teste plus tous les couples de pixels "contours", mais tous les **trios** de pixels "contours" de l'image.
+
+* Pour chaque trio de pixels, on détermine les paramètres $(x_0,y_0,\omega)$ du **cercle** passant par ces **3 points**, et on ajoute 1 aux coordonnées correspondantes dans l'accumulateur.
+
+* La **recherche de pics** dans l'accumulateur se fait **en 3D**, pour obtenir les $(x_0,y_0,\omega)$ des **cercles** détectés dans les coutours de l'image.
 
 
 
