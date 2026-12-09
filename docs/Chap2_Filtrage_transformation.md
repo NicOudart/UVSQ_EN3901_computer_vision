@@ -1369,6 +1369,28 @@ On adapte donc la transformée de Hough aux cercles de la manière suivante :
 
 * La **recherche de pics** dans l'accumulateur se fait **en 3D**, pour obtenir les $(x_0,y_0,\omega)$ des **cercles** détectés dans les coutours de l'image.
 
+Comme pour la détection de lignes, il existe une implémentation Python de la transformée de Hough pour la détection de cercles dans la bibliothèque **Scikit-image**, sous la forme de 2 méthodes _hough circle_ et _hough circle peaks_.
+
+La méthode _hough circle_ retourne l'accumulateur _accu_ obtenu pour des contours _edges_ tels que retournés par le filtre de Canny, et un axe de rayons de cercles _omega axis_ défini par l'utilisateur :
+
+~~~
+edges = feature.canny(img,sigma=2)
+
+omega_axis = np.linspace(10,50,5)
+
+accu = transform.hough_circle(edges,omega_axis)
+~~~
+
+Dans cet exemple, nous allons rechercher les cercles avec des rayons entre 10 et 50 pixels, avec une précision de 5 pixels.
+
+La méthode _hough circle peaks_ permet de récupérer les paramètres $x_0$, $y_0$ et $\omega$ des cercles détectés comme des pics dans l'accumulateur _accu_, ainsi que le nombre de _votes_ correspondant dans l'accumulateur :
+
+~~~
+votes, x_0, y_0, omega = transform.hough_circle_peaks(accu,omega_axis,total_num_peaks=2,normalize=False,min_xdistance=10,min_ydistance=10)
+~~~
+
+Cette méthode permet à l'utilisateur de définir le nombre de pics désiré avec un paramètre _total num peaks_, de définir une distance minimale et maximale entre les cercles avec les paramètres _min xdistance_ et _min ydistance_, et même de normaliser l'accumulateur si besoin.
+
 
 
 ![Exemple de détection de cercles par transformée de Hough](img/Chap2_example_hough_transform_circles_detection.png)
@@ -1380,3 +1402,5 @@ On adapte donc la transformée de Hough aux cercles de la manière suivante :
 |De la même manière que nous l'avons adaptée aux cercles, la transformée de Hough peut être **généralisée** à n'importe quelle forme ayant une définition géométrique.|
 |Cependant, plus cette définition a de paramètres, et **plus l'accumulateur sera de dimension élevée**.|
 |Par exemple, si un accumulateur 2D était suffisant pour des lignes (2 paramètres), il a fallu un accumulateur 3D pour des cercles (3 paramètres).|
+
+## Vers l'Intelligence Artificielle (IA)
