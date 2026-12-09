@@ -1264,12 +1264,14 @@ La qualité de la détection de contours aura bien entendu un impact sur la qual
 
 * On initialise une matrice 2D remplie de zéros que l'on appellera "**accumulateur**".
 
-Les axes de cette matrice correspondront aux valeurs de $\rho$ et de $theta$ possibles pour modéliser une ligne sur notre image.
+Les axes de cette matrice correspondront aux valeurs de $\rho$ et de $\theta$ possibles pour modéliser une ligne sur notre image.
 La "**résolution**" de notre accumulateur en $\rho$ et $\theta$, c'est-à-dire son nombre de lignes et de colonnes, définira avec quelle précision on estimera les paramètres des lignes de l'image. 
 
 * **Pour tous les couples possibles** de pixels "contours", on calcule $(\rho,\theta)$ de **la droite passant par les 2 points**.
 
 Aux coordonnées dans l'accumulateur correspondant au $(\rho,\theta)$ de chaque droite, on ajoute 1.
+
+C'est l'accumulateur obtenu à la fin de cette boucle qui est la "_transformée_ de Hough" à proprement parler.
 
 * On récupère les **pics dans l'accumulateur**.
 
@@ -1279,6 +1281,10 @@ En récupérant les pics, on récupère donc les paramètres des lignes détect�
 
 Pour effectuer cette recherche de pics, on va en général chercher les **maxima locaux**, puis leur appliquer un **seuil** pour ne garder que les pics "significatifs".
 On pourra ajouter d'autres critères, comme une distance minimale entre les pics dans l'accumulateur.
+
+Voici une animation représentant schématiquement quelques itérations de la transformée de Hough :
+
+![Animation de la transformée de Hough](img/Chap2_Hough_transform_lines.gif)
 
 |Nota Bene|
 |:-|
