@@ -1391,9 +1391,19 @@ votes, x_0, y_0, omega = transform.hough_circle_peaks(accu,omega_axis,total_num_
 
 Cette méthode permet à l'utilisateur de définir le nombre de pics désiré avec un paramètre _total num peaks_, de définir une distance minimale et maximale entre les cercles avec les paramètres _min xdistance_ et _min ydistance_, et même de normaliser l'accumulateur si besoin.
 
-
+Voici l'application de ces méthodes à notre image d'un _Ochotona princeps_ :
 
 ![Exemple de détection de cercles par transformée de Hough](img/Chap2_example_hough_transform_circles_detection.png)
+
+Sur cette image, 2 formes circulaires sont visibles dans les contours détectés par le filtre de Canny : l'oreille et l'oeil de l'animal.
+
+En utilisant la transformée de Hough adaptée aux cercles avec les paramètres de nos exemples de commandes Python, on détecte bien ces 2 cercles.
+Nous avons tracé ces cercles par dessus l'image, et on peut aprécier la qualité de la détection.
+
+Une fois encore, il est à noter qu'il ne s'agit pas de cercles parfaits, et que la transformée de Hough est limitée par la résolution de son accumulateur.
+
+L'accumulateur étant ici en 3D, son affichage est moins aisé que pour la transformée de Hough adaptée aux lignes.
+Nous pouvons néanmoins afficher des "tranches" de cette matrice 3D, pour certaines valeurs de $\omega$.
 
 ![Exemple d'accumulateur de transformée de Hough pour des cercles](img/Chap2_example_hough_transform_circles_detection_accumulator.png)
 
@@ -1404,3 +1414,26 @@ Cette méthode permet à l'utilisateur de définir le nombre de pics désiré av
 |Par exemple, si un accumulateur 2D était suffisant pour des lignes (2 paramètres), il a fallu un accumulateur 3D pour des cercles (3 paramètres).|
 
 ## Vers l'Intelligence Artificielle (IA)
+
+Lors de chapitre, nous avons vu les fondamentaux du **traitement d'images**.
+
+Dans le contexte de ce cours de vision par ordinateur, nous avons posé le cadre suivant : nous voulons **préparer une image** en vue de son **analyse**.
+L'idée est de **faire ressortir l'information pertinente** de l'image par des **filtrages** et **transformations**.
+
+Nous avons donc parlé des méthodes de traitement d'images pour :
+
+* Des **manipulations géométriques** telles que l'agrandissement, la réduction, la translation et la rotation d'une image.
+
+* Appliquer n'importe quel type de **filtrage linéaire**, par exemple pour lisser, améliorer la netteté ou faire ressortir les contours d'une image.
+
+* Analyser le **spectre** d'une image et lui appliquer des filtres dans le **domaine fréquentiel** (passe-haut, passe-bas, coupe-bande, passe-bande) afin de faire disparaitre ou ressortir certains motifs périodiques.
+
+* Appliquer des **filtres non-linaires** afin de réduire le bruit "poivre et sel", ou de faire disparaitre ou ressortir des objets selon leur taille dans une image.
+
+* Faire ressortir puis récuperer les **contours** et les **coins** dans une image.
+
+* Détecter des formes géométriques telles que des **lignes** et des **cercles** dans les contours d'une image.
+
+Dans le **chapitre suivant**, nous allons toucher à ce qui est le coeur de ce cours : l'analyse d'images par **Intelligence Artificielle** (IA).
+
+Nous verrons que les méthodes d'analyse d'image par IA se basent sur des notions évoquées dans ce chapitre, en particulier la **convolution**.
