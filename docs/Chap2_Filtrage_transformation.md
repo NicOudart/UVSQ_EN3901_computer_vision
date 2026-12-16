@@ -692,7 +692,7 @@ Pour ce faire, on peut appliquer un masque gaussien $G$ en utilisant la formule 
 $G(u,v)=\exp\left(-\frac{(u-u_0)^2+(v-v_0)^2}{2\sigma^2}\right)$
 
 avec $(u_0,v_0)$ les coordonnées de la fréquence zéro sur la matrice 2D du spectre (en convention fftshift), et $sigma$ l'écart-type (en cycles/pixels).
-Ce dernier paramètre nous permet de définir la taille du masque : ici plus $sigma$ est grand et moins de fréquences sont filtrées.
+Ce dernier paramètre nous permet de définir la taille du masque : ici plus $\sigma$ est grand et moins de fréquences sont filtrées.
 
 Sous Python, pour définir un tel masque adapté à une image _img array_ avec un écart-type de 16 cycles/pixels, on peut utiliser **Numpy** de la manière suivantes :
 
