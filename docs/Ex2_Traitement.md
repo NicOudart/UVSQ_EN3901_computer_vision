@@ -13,7 +13,7 @@ Cette photographie a été prise depuis un mirador sur le site archéologique de
 Elle a été retouchée afin d'améliorer son contraste.
 
 Au fur et à mesure des questions, nous mettrons au point une chaîne de traitement de cette image.
-L'idée sera de réorienter l'image pour mettre le géoglyphe "à l'endroit", puis d'en récupérer les contours et les coins.
+L'idée sera de récupérer les contours et les coins du géoglyphes, et de le réorienter de manière à ce qu'il soit "à l'endroit".
 
 ## Question 1 : analyse spectrale de l'image
 
@@ -82,6 +82,8 @@ Testez différentes valeurs de seuils, et choisissez un compromis entre détecte
 
 * Vous observez sûrement que les "lignes" de Nazca présentent dans l'image ont l'air comme dédoublées. Selon vous, d'où vient ce problème ?
 
+Enregistrez l'image obtenue après filtrage de Sobel et seuillage en format PNG.
+
 ## Question 5 : fermeture et squelettisation
 
 Afin de régler le problème des contours dédoublés, qui peuvent gêner notre interprétation, nous allons appliquer 2 opérations morphologiques : une fermeture afin de combler le vide entre les 2 contours, et une "squelettisation" afin de réduire l'épaisseur d'un contour à 1 pixel.
@@ -90,16 +92,53 @@ Commencez par appliquer une opération de fermeture à l'image obtenue après fi
 
 * Comment choisissez-vous la dimension de l'élément structurant pour combler l'espace entre les doubles contours ?
 
+Enregistrez l'image obtenue après l'opération de fermeture au format PNG.
+
 Passons à l'opération de squelettisation :
 
-|Squelettisation|
+|Squelettisation morphologique|
 |:-|
-||
+|En morphologie mathématique, on appelle "squelette" la représentation la plus fine possible d'une forme.|
+|Sur une image binaire, le résultat est un ensemble de lignes d'épaisseur 1 pixel centrées dans la forme d'origine.|
+|La bibliothèque **Scikit-image** propose une implémentation de la "squelettisation" avec la méthode _skeletonize_ du module _morphology_.|
 
+Faites des recherches pour comprendre comment la méthode _skeletonize_ fonctionne, et appliquez-là notre image obtenue après fermeture morphologique.
+Enregistrez ensuite le résultat au format PNG.
 
+* Une autre approche pour obtenir des contours de 1 pixel d'épaisseur aurait pu être de réduire les dimensions de l'image originale.
+Que risque-t-on lorsque l'on applique une réduction à une image ?
+Que devrions-nous ajouter comme traitement pour éviter ce problème ?
 
 ## Question 6 : détection de lignes
 
+Maintenant que nous avons récupéré les contours de l'image, en nous assurant qu'ils avaient une épaisseur de 1 pixel, nous allons essayer de détecter les lignes dans cette image, afin de récupérer le géoglyphe.
+
+Appliquez la transformez de Hough aux contours récupérés par squelettisation, et affichez l'accumulateur obtenu.
+
+* Commentez l'accumulateur obtenu, en le mettant en perspective avec les contours extraits de l'image.
+
+Mettons que nous voulons récupérer la pente et l'ordonnée à l'origine de la ligne traversant le "crapaud" de la tête au pied.
+
+* Dans l'accumulateur, pouvez-vous repérer le pic correspondant à cette ligne ? 
+
+Récupérez ce pic en utilisant la méthode vue en cours, avec des paramètres pertinents.
+Convertissez ses coordonnées dans l'accumulateur en une pente et une ordonnée à l'origine de l'image.
+
+Afin de vérifier que vous avez retenu le bon pic dans l'accumulateur, tracez la droite correspondant à cette ligne par dessus l'image originale.
+Enregistrez le résultat au format PNG.
+
 ## Question 7 : rotation de l'image
 
+Nous allons maintenant nous servir de la pente de la ligne que nous avons récupérée pour "réorienter" l'image.
+
+Appliquez à l'image originale une rotation de manière à ce que la ligne soit alignée avec la verticale.
+
+* Avez-vous choisi une rotation avec ou sans expansion ? Pourquoi ?
+
+* Comment avez-vous choisi l'angle de rotation pour arriver à ce résultat ?
+
+Enregistrez l'image obtenue après rotation au format PNG.
+
 ## Question 8 : détection de coins
+
+Récupérez l'image "réorientée", et 
