@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Nicolas OUDART" /><link rel="canonical" href="https://nicoudart.github.io/UVSQ_EN3901_computer_vision/Ex2_Traitement/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Exercice 2 - UVSQ_EN3901_computer_vision</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Exercice 2";
+        var mkdocs_page_input_path = "Ex2_Traitement.md";
+        var mkdocs_page_url = "/UVSQ_EN3901_computer_vision/Ex2_Traitement/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> UVSQ_EN3901_computer_vision
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Accueil</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Chap1_Introduction_images/">Chapitre I. Introduction aux images</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Chap2_Filtrage_transformation/">Chapitre II. Filtrage et transformations</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Chap3_Reseaux_convolutifs/">Chapitre III. Réseaux convolutifs</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Chap4_Deep_Learning/">Chapitre IV. Deep Learning</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Ex1_Retouches/">Exercice 1</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Exercice 2</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#sujet">Sujet</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#question-1-analyse-spectrale-de-limage">Question 1 : analyse spectrale de l'image</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#question-2-lissage-de-limage">Question 2 : lissage de l'image</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#question-3-filtrage-passe-haut">Question 3 : filtrage passe-haut</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#question-4-detection-de-contours">Question 4 : détection de contours</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#question-5-fermeture-et-squelettisation">Question 5 : fermeture et squelettisation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#question-6-detection-de-lignes">Question 6 : détection de lignes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#question-7-rotation-de-limage">Question 7 : rotation de l'image</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#question-8-detection-de-coins">Question 8 : détection de coins</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Ex3_Classification/">Exercice 3</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">UVSQ_EN3901_computer_vision</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Exercice 2</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="exercice-2-traitement-dune-image">Exercice 2 : traitement d'une image</h1>
+<h2 id="sujet">Sujet</h2>
+<p>Le but de cet exercice est de traiter une image afin d'en extraire l'information pertinente en vue de son analyse.
+Vous la trouverez <a href="https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Nazca_sapo.jpg">ici</a>.</p>
+<p>Il s'agit d'une image JPEG d'un des géoglyphes de Nazca, nommé "Las manos" et parfois surnommé "El sapo" pour sa forme de crapaud avec de grandes mains :</p>
+<p><img alt="Image exemple de l'Exercice 2" src="../img/Ex2_example_image_nazca_sapo.png" /></p>
+<p>Cette photographie a été prise depuis un mirador sur le site archéologique des lignes de Nazca au Pérou.
+Elle a été retouchée afin d'améliorer son contraste.</p>
+<p>Au fur et à mesure des questions, nous mettrons au point une chaîne de traitement de cette image.
+L'idée sera de récupérer les contours et les coins du géoglyphes, et de le réorienter de manière à ce qu'il soit "à l'endroit".</p>
+<h2 id="question-1-analyse-spectrale-de-limage">Question 1 : analyse spectrale de l'image</h2>
+<p>Une bonne pratique quand on veut comprendre la structure d'une image est commencer par en faire une analyse spectrale.</p>
+<p>Importez l'image et convertissez-la en niveaux de gris.
+Appliquez-lui une FFT 2D, puis affichez le module en dB du spectre 2D obtenu, avec la convention FFTshift.
+On utilisera un fenêtrage pour réduire l'influence des lobes secondaires.</p>
+<ul>
+<li>Commentez le spectre obtenu, en le mettant en perspective avec l'image de base.</li>
+</ul>
+<h2 id="question-2-lissage-de-limage">Question 2 : lissage de l'image</h2>
+<p>Afin de faire ressortir le géoglyphe, nous allons essayer de réduire le bruit dans l'image, et d'en faire disparaitre les plus petits motifs, en appliquant un filtre de lissage.</p>
+<ul>
+<li>Quel kernel utiliser pour générer un filtre gaussien de dimensions <span class="arithmatex">\(5 \times 5\)</span> ?</li>
+</ul>
+<p>Implémentez ce filtre gaussien, et testez-le sur notre image pour différentes valeurs d'écart-type <span class="arithmatex">\(\sigma_1\)</span>.</p>
+<ul>
+<li>
+<p>Avec votre implémentation, comment sont gérés les bords de l'image lors de la convolution ?</p>
+</li>
+<li>
+<p>Quel est l'effet de diminuer ou d'augmenter <span class="arithmatex">\(\sigma_1\)</span> ? Que risque-t-on avec un <span class="arithmatex">\(\sigma_1\)</span> trop faible ou trop fort ?</p>
+</li>
+<li>
+<p>Quel serait l'effet d'utiliser un kernel plus petit (<span class="arithmatex">\(3 \times 3\)</span>) ou plus grand (<span class="arithmatex">\(9 \times 9\)</span>) ?</p>
+</li>
+</ul>
+<p>Cherchez une valeur de <span class="arithmatex">\(\sigma_1\)</span> qui permette de réduire le bruit, tout en conservant au mieux le géoglyphe que l'on veut étudier.
+Il n'y a pas de compromis parfait, à vous de choisir.</p>
+<ul>
+<li>Si vous réalisez une analyse spectrale de l'image obtenue après lissage, qu'observez-vous sur le module du spectre ?
+Est-ce le résultat attendu ?</li>
+</ul>
+<p>Enregistrez l'image obtenue après le lissage choisi au format PNG.</p>
+<h2 id="question-3-filtrage-passe-haut">Question 3 : filtrage passe-haut</h2>
+<p>Pour faire ressortir encore plus le géoglyphe, qui est constitué de motifs de périodes courtes, par rapport au reste du paysage, qui est constitué de motifs de périodes longues, on va chercher à appliquer à notre image un filtre passe-haut.
+En effet, on voit assez nettement sur l'image que les variations de la luminosité du sol sur lequel le géoglyphe est dessiné varie avec une large période horizontalement et verticalement.</p>
+<p>Implémentez un filtre passe-haut avec masquage gaussien, et testez-le sur notre image pour différentes valeurs d'écart-type <span class="arithmatex">\(\sigma_2\)</span>.</p>
+<ul>
+<li>Que va permettre de contrôler <span class="arithmatex">\(\sigma_2\)</span> ? Qu'observez-vous en diminuant ou augmentant <span class="arithmatex">\(\sigma_2\)</span> ?</li>
+</ul>
+<p>Cherchez une valeur de <span class="arithmatex">\(\sigma_2\)</span> qui permette de réduire l'influence des variations de luminosité du sol, tout en conservant au mieux le géoglyphe que l'on veut étudier.
+Encore une fois, il n'y a pas de compromis parfait, c'est à vous de choisir.</p>
+<ul>
+<li>Si vous réalisez une analyse spectrale de l'image obtenue après filtrage passe-haut, obtenez-vous bien le spectre attendu ?</li>
+</ul>
+<p>L'image obtenue contient des valeurs négatives...</p>
+<ul>
+<li>Pourquoi ? Comment faire pour respecter les conventions d'encodage d'une image numérique sur 8 bits (avec des valeurs allant de 0 à 255) ?</li>
+</ul>
+<p>Implémentez ce correctif et enregistrez l'image obtenue avec votre filtrage passe-haut au format PNG.</p>
+<h2 id="question-4-detection-de-contours">Question 4 : détection de contours</h2>
+<p>Maintenant que nous avons fait ressortir le géoglyphe de l'image, nous allons essayer d'en récupérer les contours.</p>
+<p>Appliquez à notre image un filtrage de Sobel.</p>
+<ul>
+<li>A quoi correspond l'image obtenue en sortie du filtrage ? S'agit-il directement de contours ? Expliquez.</li>
+</ul>
+<p>Appliquez à l'image obtenue après filtrage de Sobel un seuil, afin de choisir les pixels considérés comme "contours".
+Les "contours" seront mis à 1, le reste des pixels à 0.</p>
+<p>Testez différentes valeurs de seuils, et choisissez un compromis entre détecter le géoglyphe et ne pas détecter trop de bruit.</p>
+<ul>
+<li>Vous observez sûrement que les "lignes" de Nazca présentent dans l'image ont l'air comme dédoublées. Selon vous, d'où vient ce problème ?</li>
+</ul>
+<p>Enregistrez l'image obtenue après filtrage de Sobel et seuillage en format PNG.</p>
+<h2 id="question-5-fermeture-et-squelettisation">Question 5 : fermeture et squelettisation</h2>
+<p>Afin de régler le problème des contours dédoublés, qui peuvent gêner notre interprétation, nous allons appliquer 2 opérations morphologiques : une fermeture afin de combler le vide entre les 2 contours, et une "squelettisation" afin de réduire l'épaisseur d'un contour à 1 pixel.</p>
+<p>Commencez par appliquer une opération de fermeture à l'image obtenue après filtrage de Sobel et seuillage, en utilisant un élément structurant circulaire :</p>
+<ul>
+<li>Comment choisissez-vous la dimension de l'élément structurant pour combler l'espace entre les doubles contours ?</li>
+</ul>
+<p>Enregistrez l'image obtenue après l'opération de fermeture au format PNG.</p>
+<p>Passons à l'opération de squelettisation :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Squelettisation morphologique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">En morphologie mathématique, on appelle "squelette" la représentation la plus fine possible d'une forme.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sur une image binaire, le résultat est un ensemble de lignes d'épaisseur 1 pixel centrées dans la forme d'origine.</td>
+</tr>
+<tr>
+<td style="text-align: left;">La bibliothèque <strong>Scikit-image</strong> propose une implémentation de la "squelettisation" avec la méthode <em>skeletonize</em> du module <em>morphology</em>.</td>
+</tr>
+</tbody>
+</table>
+<p>Faites des recherches pour comprendre comment la méthode <em>skeletonize</em> fonctionne, et appliquez-là notre image obtenue après fermeture morphologique.
+Enregistrez ensuite le résultat au format PNG.</p>
+<ul>
+<li>Une autre approche pour obtenir des contours de 1 pixel d'épaisseur aurait pu être de réduire les dimensions de l'image originale.
+Que risque-t-on lorsque l'on applique une réduction à une image ?
+Que devrions-nous ajouter comme traitement pour éviter ce problème ?</li>
+</ul>
+<h2 id="question-6-detection-de-lignes">Question 6 : détection de lignes</h2>
+<p>Maintenant que nous avons récupéré les contours de l'image, en nous assurant qu'ils avaient une épaisseur de 1 pixel, nous allons essayer de détecter les lignes dans cette image, afin de récupérer le géoglyphe.</p>
+<p>Appliquez la transformez de Hough aux contours récupérés par squelettisation, et affichez l'accumulateur obtenu.</p>
+<ul>
+<li>Commentez l'accumulateur obtenu, en le mettant en perspective avec les contours extraits de l'image.</li>
+</ul>
+<p>Mettons que nous voulons récupérer la pente et l'ordonnée à l'origine de la ligne traversant le "crapaud" de la tête au pied.</p>
+<ul>
+<li>Dans l'accumulateur, pouvez-vous repérer le pic correspondant à cette ligne ? </li>
+</ul>
+<p>Récupérez ce pic en utilisant la méthode vue en cours, avec des paramètres pertinents.
+Convertissez ses coordonnées dans l'accumulateur en une pente et une ordonnée à l'origine de l'image.</p>
+<p>Afin de vérifier que vous avez retenu le bon pic dans l'accumulateur, tracez la droite correspondant à cette ligne par dessus l'image originale.
+Enregistrez le résultat au format PNG.</p>
+<h2 id="question-7-rotation-de-limage">Question 7 : rotation de l'image</h2>
+<p>Nous allons maintenant nous servir de la pente de la ligne que nous avons récupérée pour "réorienter" l'image.</p>
+<p>Appliquez à l'image originale une rotation de manière à ce que la ligne soit alignée avec la verticale.</p>
+<ul>
+<li>
+<p>Avez-vous choisi une rotation avec ou sans expansion ? Pourquoi ?</p>
+</li>
+<li>
+<p>Comment avez-vous choisi l'angle de rotation pour arriver à ce résultat ?</p>
+</li>
+</ul>
+<p>Enregistrez l'image obtenue après rotation au format PNG.</p>
+<h2 id="question-8-detection-de-coins">Question 8 : détection de coins</h2>
+<p>Récupérez l'image "réorientée", et </p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../Ex1_Retouches/" class="btn btn-neutral float-left" title="Exercice 1"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../Ex3_Classification/" class="btn btn-neutral float-right" title="Exercice 3">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../Ex1_Retouches/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../Ex3_Classification/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
