@@ -8,7 +8,11 @@ Nous nous concentrerons ici sur l'architecture : les méthodes pour déterminer 
 
 ![En-tête chapitre III](img/Chap3_header.png)
 
+_SPOONER : "You are just a machine. An imitation of life. Can a robot write a symphony? Can a robot turn a canvas into a beautiful masterpiece?"_
 
+_SONNY : "Can you?"_
+
+**I Robot, film réalisé par Alex Proyas, 2004**
 
 ---
 
