@@ -139,6 +139,6 @@ Appliquez à l'image originale une rotation de manière à ce que la ligne soit 
 
 Enregistrez l'image obtenue après rotation au format PNG.
 
-## Question 8 : détection de coins
+## Question 8 (bonus) : détection de coins
 
 Récupérez l'image "réorientée", et 
