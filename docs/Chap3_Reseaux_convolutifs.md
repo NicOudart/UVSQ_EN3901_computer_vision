@@ -1,6 +1,14 @@
 # Chapitre III : Réseaux de neurones convolutifs
 
+Ce chapitre traitera des réseaux de neurones de base pour l'analyse d'images : les "Réseaux de Neurones Convolutifs" (CNN).
+Il introduira en amont les principales problématiques de "vision par ordinateur" auxquelles les CNN peuvent répondre, ainsi que les réseaux de neurones classiques : les "perceptrons multicouches".
+L'idée sera de comprendre l'intérêt des CNN par rapport aux perceptrons multicouches.
+
+Nous nous concentrerons ici sur l'architecture : les méthodes pour déterminer les paramètres de ces réseaux de neurones feront l'objet du chapitre suivant.
+
 ![En-tête chapitre III](img/Chap3_header.png)
+
+
 
 ---
 
