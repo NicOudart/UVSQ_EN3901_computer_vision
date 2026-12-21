@@ -16,6 +16,28 @@ _SONNY : "Can you?"_
 
 ---
 
+## Images exemples
+
+Ce chapitre sera illustré par quelques images exemples.
+
+Vous trouverez la première [ici](https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Bohemian_waxwing.jpg).
+
+Il s'agit d'une photographie d'un _Bombycilla garrulus_, aussi connu sous le nom de "Bohemian Waxwing", prise en 2023 à Boulder (Colorado, USA).
+
+![Image exemple du Chapitre 3](img/Chap3_example_image_bohemian_waxwing.png)
+
+Nous utiliserons cette image pour illustrer les problèmes de classification.
+
+Vous trouverez la seconde [ici](https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Bohemian_waxwing_2.jpg).
+
+Il s'agit cette fois-ci d'une photographie d'un groupe de _Bombycilla garrulus_, également prise en 2023 à Boulder.
+
+![Image exemple du Chapitre 3](img/Chap3_example_image_bohemian_waxwing_2.png)
+
+Nous utiliserons cette image pour illustrer les problèmes de segmentation.
+
+N'hésitez pas à aller regarder les détails de la prise de vue des différentes photographies dans les métadonnées des images !
+
 ## Problématiques de vision par ordinateur
 
 ### La classification d'images
