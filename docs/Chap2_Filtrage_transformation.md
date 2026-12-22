@@ -55,6 +55,8 @@ Et enfin, nous avons introduit les concepts de "retouche" et "d'étalonnage" d'i
 La suite logique dans n'importe quel projet de vision par ordinateur est le **traitement d'image**.
 Il s'agit de l'ensemble des **méthodes mathématiques** et **algorithmiques** "classiques" (hors IA) appliquables à des **images numériques** afin de les adapter à une méthode d'analyse, en faisant **ressortir des informations pertinentes**.
 
+Le traitement d'images est une discipline qui remonte aux années 1960-1970, avec l'apparition des premiers ordinateurs modernes.
+
 L'idée est qu'une image peut être considérée comme un signal discret 2D, et par conséquent on peut lui appliquer :
 
 * Des manipulations **géométriques**, permettant d'adapter l'image selon un besoin spécifique en termes de dimensions, d'orientation, ou de translation spatiale.
