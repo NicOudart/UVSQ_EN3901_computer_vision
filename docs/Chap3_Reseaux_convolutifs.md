@@ -50,6 +50,12 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 
 ### La segmentation d'images
 
+![Segmentation sémantique](img/Chap3_semantic_segmentation.png)
+
+![Segmentation par instance](img/Chap3_instance_segmentation.png)
+
+![Segmentation panoptique](img/Chap3_panoptic_segmentation.png)
+
 ### Autres problématiques
 
 ## Le Perceptron Multicouche (MLP)
