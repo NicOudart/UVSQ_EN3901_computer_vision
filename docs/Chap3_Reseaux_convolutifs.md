@@ -46,13 +46,17 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 
 ### Autres problématiques
 
-## Les réseaux de neurones (NN)
+## Le Perceptron Multicouche (MLP)
 
 ### Copier les neurones
 
-### Le perceptron
+### Couches de normalisation
 
-### Le perceptron multicouche
+### Couches linéaires
+
+### Couches d'activation
+
+### Couches de sortie
 
 ### Architecture pour la classification d'images
 
@@ -62,17 +66,17 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 
 ### Copier le cortex visuel
 
-### Couche convolutive
+### Couches convolutives
 
-### Couche de réduction
+### Couches de réduction
 
-### Couche d'augmentation
+### Couches d'augmentation
 
-### Couche non-linéaire
+### Couches non-linéaires
 
-### Couche totalement connectée
+### Couches totalement connectées
 
-### Softmax
+### Couches de sortie
 
 ### Architecture pour la classification d'images
 
