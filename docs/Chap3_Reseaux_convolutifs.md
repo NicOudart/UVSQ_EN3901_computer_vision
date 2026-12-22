@@ -42,6 +42,12 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 
 ### La classification d'images
 
+![Classification binaire](img/Chap3_binary_classification.png)
+
+![Classification multiclasse](img/Chap3_multiclass_classification.png)
+
+![Classification multi-étiquette](img/Chap3_multilabel_classification.png)
+
 ### La segmentation d'images
 
 ### Autres problématiques
