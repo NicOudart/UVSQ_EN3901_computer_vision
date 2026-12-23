@@ -48,6 +48,10 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 
 ![Classification multi-étiquette](img/Chap3_multilabel_classification.png)
 
+![Matrice de confusion pour une classification binaire](img/Chap3_confusion_matrix_binary.gif)
+
+![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.gif)
+
 ### La segmentation d'images
 
 ![Segmentation sémantique](img/Chap3_semantic_segmentation.png)
