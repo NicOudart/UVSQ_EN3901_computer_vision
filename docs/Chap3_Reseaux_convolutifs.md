@@ -50,7 +50,7 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 
 ![Matrice de confusion pour une classification binaire](img/Chap3_confusion_matrix_binary.gif)
 
-![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.gif)
+![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.png)
 
 ### La segmentation d'images
 
