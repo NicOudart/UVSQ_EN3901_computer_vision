@@ -52,9 +52,43 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 
 ## Problématiques de vision par ordinateur
 
+Comme évoqué dès le premier chapitre, la **vision** ne se résume pas à acquérir et filtrer des images, il s'agit aussi d'en réaliser des **interprétations complexes** à la manière de notre cerveau.
+
+Pour répondre à des problèmes complexes de **vision par ordinateur**, on utilise depuis les années 2010 ce que l'on appelle des **réseaux de neurones convolutifs** (CNN).
+Mais avant toute chose, nous allons voir une sélection de **problèmes classiques** de vision par ordinateur qu'un CNN est capable de résoudre.
+
+Il existe de **nombreuses problématiques** de vision par ordinateur auxquelles on peut répondre avec un CNN.
+Lors de ce cours, nous nous concentrerons sur **2 d'entre elles** : 
+
+* La **classification d'images**.
+
+* La **segmentation d'images**.
+
+Voyons la définition de chacun de ces types de problèmes, leurs enjeux, et comment évaluer les performances d'une solution.
+
 ### La classification d'images
 
+En sciences des données, on appelle **classification** le fait d'associer une variable **qualitative** ou **quantitative discrète** appelée "**label**" (ou "étiquette") à des observations d'une sélection de variables.
+Ce label correspondra à une catégorie dans laquelle on veut ranger une observation, que l'on appelle sa "**classe**".
+On appelle un **modèle** conçu pour prédire le label d'une observation un "**classifieur**".
+
+Dans le cas de la **classification d'images**, on cherche à associer une **identification** à une image numérique, afin d'en caractériser le contenu.
+On définit en général un **ensemble fini de labels** possibles, correspondant aux classes que nous avons retenues pour un problème donné.
+
+Il existe différents types de classification suivant le nombre de labels possibles et/ou attribuables à une observation.
+
+Dans le cas où il n'y a que 2 labels possibles, on parlera de **classification binaire**.
+Il s'agit du type de classification le plus simple.
+Beaucoup de méthodes de classification et de critères de performance ont d'abord été définis pour la classification binaire.
+
+Voici un exemple de classification binaire :
+
+Nous voulons déterminer si une photographie d'oiseau représente un _Bombycilla garrulus_ ou non.
+Il n'y a donc que 2 labels possibles pour le classifieur, "True" ou "False" : soit l'image représente un _Bombycilla garrulus_, soit elle représente un autre oiseau.
+
 ![Classification binaire](img/Chap3_binary_classification.png)
+
+
 
 ![Classification multiclasse](img/Chap3_multiclass_classification.png)
 
