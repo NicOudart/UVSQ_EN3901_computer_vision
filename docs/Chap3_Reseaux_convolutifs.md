@@ -20,15 +20,27 @@ _SONNY : "Can you?"_
 
 Ce chapitre sera illustré par quelques images exemples.
 
-Vous trouverez la première [ici](https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Bohemian_waxwing.jpg).
+Vous trouverez la première image [ici](https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Bohemian_waxwing.jpg).
 
 Il s'agit d'une photographie d'un _Bombycilla garrulus_, aussi connu sous le nom de "Bohemian Waxwing", prise en 2023 à Boulder (Colorado, USA).
 
 ![Image exemple du Chapitre 3](img/Chap3_example_image_bohemian_waxwing.png)
 
-Nous utiliserons cette image pour illustrer les problèmes de classification.
+Vous trouverez la seconde image [ici](https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Steller_jay.jpg)
 
-Vous trouverez la seconde [ici](https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Bohemian_waxwing_2.jpg).
+Il s'agit d'une photographie d'un _Cyanocitta stelleri_, aussi connu sous le nom de "Steller's Jay", prise en 2023 au Rocky Mountain National Park (Colorado, USA).
+
+![Image exemple du Chapitre 3](img/Chap3_example_image_Steller_jay.png)
+
+Vous trouverez la troisième image [ici](https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Canada_jay.jpg)
+
+Il s'agit d'une photographie d'un _Perisoreus canadensis_, aussi connu sous le nom de "Canada Jay", prise en 2023 au Rocky Mountain National Park (Colorado, USA).
+
+![Image exemple du Chapitre 3](img/Chap3_example_image_Canada_jay.png)
+
+Nous utiliserons ces images pour illustrer les problèmes de classification.
+
+Vous trouverez la dernière image [ici](https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Bohemian_waxwing_2.jpg).
 
 Il s'agit cette fois-ci d'une photographie d'un groupe de _Bombycilla garrulus_, également prise en 2023 à Boulder.
 
