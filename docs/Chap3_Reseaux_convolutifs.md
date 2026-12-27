@@ -60,6 +60,8 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 
 ![Segmentation panoptique](img/Chap3_panoptic_segmentation.png)
 
+![Indice de Jaccard](img/Chap3_Jaccard_index.gif)
+
 ### Autres problématiques
 
 ## Le Perceptron Multicouche (MLP)
