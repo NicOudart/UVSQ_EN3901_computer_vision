@@ -96,6 +96,8 @@ Pour réaliser une classification binaire, un NN retournera une variable **quant
 Pour une observation en entrée, cette valeur sera plus ou moins grande suivant si le modèle prédit un label plutôt que l'autre.
 
 Les logits sont en général convertis en une valeur entre 0 et 1 par une **fonction de sortie**, afin d'être interprétables comme une **probabilité prédite** que le label correct soit "True".
+Nous donnerons plus tard dans ce chapitre la fonction couramment utilisée.
+
 On applique alors un **seuil** (par défaut 0.5) au-dessus duquel on renvoit 1, et sinon 0.
 Si 1 est renvoyé, pour notre exemple cela veut dire que le label prédit est "True".
 Sinon, le label renvoyé est "False".
@@ -125,17 +127,29 @@ Ce type de représentation s'appelle une "**matrice de confusion**".
 Elle permet de visualiser rapidement l'origine des erreurs commises par un classifieur, mais pour comparer 2 classifieurs entre eux on préfère souvent utiliser un **score unique** dérivé du nombre de TP, FP, TN et FN.
 Voici quelques scores classiques :
 
-* L'**exactitude**
+* L'**exactitude** mesure le taux de prédictions correctes parmi toutes les prédictions réalisées.
 
-* La **précision**
 
-* Le **rappel**
 
-* Le **score F1**
+* La **précision** mesure le taux de prédictions "True" correctes parmi toutes les prédictions "True".
+
+
+
+* Le **rappel** mesure le taux de prédictions "True" correctes parmi toutes les observations qui auraient dû recevoir le label "True".
+
+
+
+* Le **score F1** est la moyenne harmonique de la précision et du rappel.
+Ces 2 scores étant antagonistes, il permet de sélectionner un compromis.
 
 **Il n'y a pas de score idéal**, tout dépend du type de prédictions incorrectes que l'on veut minimiser / du type de prédictions correctes que l'on veut maximiser pour répondre à un problème de vision par ordinateur donné.
 
+
 ![Matrice de confusion pour une classification binaire](img/Chap3_confusion_matrix_binary.gif)
+
+|Nota Bene|
+|:-|
+||
 
 #### Classification multiclasse
 
