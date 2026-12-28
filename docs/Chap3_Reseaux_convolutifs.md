@@ -106,7 +106,7 @@ Sinon, le label renvoyé est "False".
 
 Pour **évaluer les performances** d'un classifieur, on peut le tester sur des observations dont la classe est connue et **comparer ses prédictions à la réalité**.
 
-Lorqu'un classifieur réalise une prédiction, il n'y a que 4 situations possibles.
+Lorqu'un classifieur réalise une prédiction, il n'y a que **4 situations possibles**.
 Pour notre exemple :
 
 * Le classifieur prédit "True" et le label attendu est bien "True", on parle alors de "**vrai positif**" (noté TP).
@@ -129,21 +129,30 @@ Voici quelques scores classiques :
 
 * L'**exactitude** mesure le taux de prédictions correctes parmi toutes les prédictions réalisées.
 
+$\frac{TP+TN}{TP+FP+TN+FN}$
 
+On l'utilise quand les différents types de prédictions incorrectes sont comparables et que les observations des 2 classes sont équilibrées.
 
 * La **précision** mesure le taux de prédictions "True" correctes parmi toutes les prédictions "True".
 
+$\frac{TP}{TP+FP}$
 
+On l'utilise lorsque l'on veut plutôt éviter les faux positifs.
 
 * Le **rappel** mesure le taux de prédictions "True" correctes parmi toutes les observations qui auraient dû recevoir le label "True".
 
+$frac{TP}{TP+FN}$
 
+On l'utilise lorsque l'on veut plutôt éviter les faux négatifs.
 
 * Le **score F1** est la moyenne harmonique de la précision et du rappel.
+
+$\frac{2}{\frac{1}{precision}+\frac{1}{rappel}}$
+
 Ces 2 scores étant antagonistes, il permet de sélectionner un compromis.
+On le préfère à l'exactitude lorsque les observations devant être classées "True" sont très minoritaires.
 
-**Il n'y a pas de score idéal**, tout dépend du type de prédictions incorrectes que l'on veut minimiser / du type de prédictions correctes que l'on veut maximiser pour répondre à un problème de vision par ordinateur donné.
-
+**Il n'y a donc pas de score idéal**, tout dépend du type de prédictions incorrectes que l'on veut minimiser / du type de prédictions correctes que l'on veut maximiser pour répondre à un problème de vision par ordinateur donné.
 
 ![Matrice de confusion pour une classification binaire](img/Chap3_confusion_matrix_binary.gif)
 
