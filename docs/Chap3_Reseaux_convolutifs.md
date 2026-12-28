@@ -55,6 +55,8 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 Comme évoqué dès le premier chapitre, la **vision** ne se résume pas à acquérir et filtrer des images, il s'agit aussi d'en réaliser des **interprétations complexes** à la manière de notre cerveau.
 
 Pour répondre à des problèmes complexes de **vision par ordinateur**, on utilise depuis les années 2010 ce que l'on appelle des **réseaux de neurones convolutifs** (CNN).
+Il s'agit d'un type particulier de "**réseaux de neurones**" (NN), des modèles de Machine-Learning imitant dans une certaine mesure le fonctionnement des neurones humain pour apprendre à générer des variables de sortie désirée à partir d'une sélection de variables d'entrée.
+
 Mais avant toute chose, nous allons voir une sélection de **problèmes classiques** de vision par ordinateur qu'un CNN est capable de résoudre.
 
 Il existe de **nombreuses problématiques** de vision par ordinateur auxquelles on peut répondre avec un CNN.
@@ -77,6 +79,8 @@ On définit en général un **ensemble fini de labels** possibles, correspondant
 
 Il existe différents types de classification suivant le nombre de labels possibles et/ou attribuables à une observation.
 
+#### Classification binaire
+
 Dans le cas où il n'y a que **2 labels possibles**, on parlera de **classification binaire**.
 Il s'agit du type de classification le plus simple, servant de base aux autres formes de classification.
 
@@ -87,17 +91,28 @@ Il n'y a donc que 2 labels possibles pour le classifieur, "True" ou "False" : so
 
 ![Classification binaire](img/Chap3_binary_classification.png)
 
+Un modèle de type "réseau de neurones" (NN) tels que ceux que nous allons traiter dans ce chapitre ne peut pas directement retourner une variable qualitative ou quantitative discrète.
+Pour réaliser une classification binaire, un NN retournera une variable **quantitative continue** appelée "**logit**".
+Pour une observation en entrée, cette valeur sera plus ou moins grande suivant si le modèle prédit le label "True" ou "False".
 
+Les logits sont en général convertis en une valeur entre 0 et 1 par une **fonction de sortie**, afin d'être interprétables comme une **probabilité prédite** que le label correct soit "True".
+On applique alors un seuil (par défaut 0.5) au-dessus duquel on renvoit 1, et sinon 0.
+Si 1 est renvoyé, cela veut dire que le label prédit est "True".
+Sinon, le label renvoyé est "False".
 
 ![Classification binaire par réseau de neurones](img/Chap3_binary_classification_neural_network.png)
 
-![Classification multiclasse](img/Chap3_multiclass_classification.png)
-
-![Classification multi-étiquette](img/Chap3_multilabel_classification.png)
-
 ![Matrice de confusion pour une classification binaire](img/Chap3_confusion_matrix_binary.gif)
 
+#### Classification multiclasse
+
+![Classification multiclasse](img/Chap3_multiclass_classification.png)
+
 ![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.png)
+
+#### Classification multi-étiquette
+
+![Classification multi-étiquette](img/Chap3_multilabel_classification.png)
 
 ### La segmentation d'images
 
