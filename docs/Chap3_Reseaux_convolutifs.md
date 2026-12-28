@@ -77,9 +77,8 @@ On définit en général un **ensemble fini de labels** possibles, correspondant
 
 Il existe différents types de classification suivant le nombre de labels possibles et/ou attribuables à une observation.
 
-Dans le cas où il n'y a que 2 labels possibles, on parlera de **classification binaire**.
-Il s'agit du type de classification le plus simple.
-Beaucoup de méthodes de classification et de critères de performance ont d'abord été définis pour la classification binaire.
+Dans le cas où il n'y a que **2 labels possibles**, on parlera de **classification binaire**.
+Il s'agit du type de classification le plus simple, servant de base aux autres formes de classification.
 
 Voici un exemple de classification binaire :
 
@@ -89,6 +88,8 @@ Il n'y a donc que 2 labels possibles pour le classifieur, "True" ou "False" : so
 ![Classification binaire](img/Chap3_binary_classification.png)
 
 
+
+![Classification binaire par réseau de neurones](img/Chap3_binary_classification_neural_network.png)
 
 ![Classification multiclasse](img/Chap3_multiclass_classification.png)
 
@@ -107,8 +108,6 @@ Il n'y a donc que 2 labels possibles pour le classifieur, "True" ou "False" : so
 ![Segmentation panoptique](img/Chap3_panoptic_segmentation.png)
 
 ![Indice de Jaccard](img/Chap3_Jaccard_index.gif)
-
-### Autres problématiques
 
 ## Le Perceptron Multicouche (MLP)
 
