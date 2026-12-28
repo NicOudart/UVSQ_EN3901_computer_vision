@@ -55,7 +55,7 @@ N'hésitez pas à aller regarder les détails de la prise de vue des différente
 Comme évoqué dès le premier chapitre, la **vision** ne se résume pas à acquérir et filtrer des images, il s'agit aussi d'en réaliser des **interprétations complexes** à la manière de notre cerveau.
 
 Pour répondre à des problèmes complexes de **vision par ordinateur**, on utilise depuis les années 2010 ce que l'on appelle des **réseaux de neurones convolutifs** (CNN).
-Il s'agit d'un type particulier de "**réseaux de neurones**" (NN), des modèles de Machine-Learning imitant dans une certaine mesure le fonctionnement des neurones humain pour apprendre à générer des variables de sortie désirée à partir d'une sélection de variables d'entrée.
+Il s'agit d'un type particulier de "**réseaux de neurones**" (NN), des modèles de Machine-Learning imitant dans une certaine mesure le fonctionnement des neurones humain pour apprendre à générer des variables de sortie désirées à partir d'une sélection de variables d'entrée.
 
 Mais avant toute chose, nous allons voir une sélection de **problèmes classiques** de vision par ordinateur qu'un CNN est capable de résoudre.
 
@@ -93,14 +93,47 @@ Il n'y a donc que 2 labels possibles pour le classifieur, "True" ou "False" : so
 
 Un modèle de type "réseau de neurones" (NN) tels que ceux que nous allons traiter dans ce chapitre ne peut pas directement retourner une variable qualitative ou quantitative discrète.
 Pour réaliser une classification binaire, un NN retournera une variable **quantitative continue** appelée "**logit**".
-Pour une observation en entrée, cette valeur sera plus ou moins grande suivant si le modèle prédit le label "True" ou "False".
+Pour une observation en entrée, cette valeur sera plus ou moins grande suivant si le modèle prédit un label plutôt que l'autre.
 
 Les logits sont en général convertis en une valeur entre 0 et 1 par une **fonction de sortie**, afin d'être interprétables comme une **probabilité prédite** que le label correct soit "True".
-On applique alors un seuil (par défaut 0.5) au-dessus duquel on renvoit 1, et sinon 0.
-Si 1 est renvoyé, cela veut dire que le label prédit est "True".
+On applique alors un **seuil** (par défaut 0.5) au-dessus duquel on renvoit 1, et sinon 0.
+Si 1 est renvoyé, pour notre exemple cela veut dire que le label prédit est "True".
 Sinon, le label renvoyé est "False".
 
 ![Classification binaire par réseau de neurones](img/Chap3_binary_classification_neural_network.png)
+
+Pour **évaluer les performances** d'un classifieur, on peut le tester sur des observations dont la classe est connue et **comparer ses prédictions à la réalité**.
+
+Lorqu'un classifieur réalise une prédiction, il n'y a que 4 situations possibles.
+Pour notre exemple :
+
+* Le classifieur prédit "True" et le label attendu est bien "True", on parle alors de "**vrai positif**" (noté TP).
+
+* Le classifieur prédit "True" mais le label attendu est "False", on parle alors de "**faux positif**" (noté FP).
+
+* Le classifieur prédit "False" et le label attendu est bien "False", on parle alors de "**vrai négatif**" (noté TN).
+
+* Le classifieur prédit "False" mais le label attendu est "True", on parle alors de "**faux négatif**" (noté FN).
+
+TP et TN correspondent donc à des **prédictions correctes**, alors que FP et FN correspondent à des **prédictions incorrectes**.
+
+On peut généraliser à n'importe quel couple de labels d'une classification binaire.
+
+Après avoir testé les prédictions d'un classifieur pour un certain nombre d'observations, on va en général compter les TP, FP, TN et FN, puis construire un tableau avec leurs nombres.
+Ce type de représentation s'appelle une "**matrice de confusion**".
+
+Elle permet de visualiser rapidement l'origine des erreurs commises par un classifieur, mais pour comparer 2 classifieurs entre eux on préfère souvent utiliser un **score unique** dérivé du nombre de TP, FP, TN et FN.
+Voici quelques scores classiques :
+
+* L'**exactitude**
+
+* La **précision**
+
+* Le **rappel**
+
+* Le **score F1**
+
+**Il n'y a pas de score idéal**, tout dépend du type de prédictions incorrectes que l'on veut minimiser / du type de prédictions correctes que l'on veut maximiser pour répondre à un problème de vision par ordinateur donné.
 
 ![Matrice de confusion pour une classification binaire](img/Chap3_confusion_matrix_binary.gif)
 
