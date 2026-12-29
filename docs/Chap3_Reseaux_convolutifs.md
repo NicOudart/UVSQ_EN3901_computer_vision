@@ -167,7 +167,9 @@ Il y aura donc 3 labels possibles pour le classifieur. Nous avons choisi les nom
 
 ![Classification multiclasse](img/Chap3_multiclass_classification.png)
 
+Un modèle de type "réseau de neurones" (NN)
 
+![Classification multiclasse](img/Chap3_multiclass_classification_neural_network.png)
 
 ![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.png)
 
