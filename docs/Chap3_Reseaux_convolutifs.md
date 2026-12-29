@@ -81,13 +81,13 @@ Il existe différents types de classification suivant le nombre de labels possib
 
 #### Classification binaire
 
-Dans le cas où il n'y a que **2 labels possibles**, on parlera de **classification binaire**.
+Dans les cas où il n'y a que **2 labels possibles**, on parlera de **classification binaire**.
 Il s'agit du type de classification le plus simple, servant de base aux autres formes de classification.
 
 Voici un exemple de classification binaire :
 
 Nous voulons déterminer si une photographie d'oiseau représente un _Bombycilla garrulus_ ou non.
-Il n'y a donc que 2 labels possibles pour le classifieur, "True" ou "False" : soit l'image représente un _Bombycilla garrulus_, soit elle représente un autre oiseau.
+Il n'y aura donc que 2 labels possibles pour le classifieur, et nous choisissons "True" ou "False" : soit l'image représente un _Bombycilla garrulus_, soit elle représente un autre oiseau.
 
 ![Classification binaire](img/Chap3_binary_classification.png)
 
@@ -141,7 +141,7 @@ On l'utilise lorsque l'on veut plutôt éviter les faux positifs.
 
 * Le **rappel** mesure le taux de prédictions "True" correctes parmi toutes les observations qui auraient dû recevoir le label "True".
 
-$frac{TP}{TP+FN}$
+$\frac{TP}{TP+FN}$
 
 On l'utilise lorsque l'on veut plutôt éviter les faux négatifs.
 
@@ -156,13 +156,18 @@ On le préfère à l'exactitude lorsque les observations devant être classées 
 
 ![Matrice de confusion pour une classification binaire](img/Chap3_confusion_matrix_binary.gif)
 
-|Nota Bene|
-|:-|
-||
-
 #### Classification multiclasse
 
+Dans les cas où il y a plus de **2 labels possibles**, on parlera de **classification multiclasse**.
+
+Voici un exemple de classification multiclasse :
+
+Nous voulons déterminer si une photographie d'oiseau représente un _Bombycilla garrulus_, un _Cyanocitta stelleri_ ou un _Perisoreus canadensis_.
+Il y aura donc 3 labels possibles pour le classifieur. Nous avons choisi les noms vernaculaires de ces oiseaux : "bohemian_waxing", "Steller_jay" et "Canada_jay".
+
 ![Classification multiclasse](img/Chap3_multiclass_classification.png)
+
+
 
 ![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.png)
 
