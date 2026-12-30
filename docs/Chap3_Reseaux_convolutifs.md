@@ -183,7 +183,7 @@ Il s'agit donc d'une fonction différente de celle utilisée pour la classificat
 On retournera 1 pour la sortie ayant donné la probabilité la plus élevée, et 0 pour toutes les autres.
 Ainsi, on sait quel label a été prédit par le NN.
 
-![Classification multiclasse](img/Chap3_multiclass_classification_neural_network.png)
+![Classification multiclasse par réseau de neurones](img/Chap3_multiclass_classification_neural_network.png)
 
 Pour évaluer les performances d'un classifieur multiclasse, on peut généraliser le concept de **matrice de confusion** introduit pour la classification binaire.
 Chaque colonne correspond à une classe prédite, et chaque ligne à une classe réelle.
@@ -195,7 +195,7 @@ L'**exactitude** du classifieur **toutes classes confondues** sera donc la trace
 On peut lire la matrice de confusion **classe par classe**, en identifiant pour chaque classe le nombre de TP, TN, FP et FN.
 La **précision**, le **rappel** et le **score F1** sont alors calculés comme la moyenne des scores obtenus pour chaque classe.
 
-Voici une illustration d'une matrice de confusion pour 5 classes $C_1$, $C_2$, $C_3$, $C_4$ et $C_5$, et l'identification des TP, TN, FP et FN pour la classe $C_3 :
+Voici une illustration d'une matrice de confusion pour 5 classes $C_1$, $C_2$, $C_3$, $C_4$ et $C_5$, et l'identification des TP, TN, FP et FN pour la classe $C_3$ :
 
 ![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.png)
 
@@ -217,7 +217,7 @@ Par exemple, le _Bombycilla garrulus_ a un plumage brun, gris et jaune.
 
 ![Classification multi-étiquette](img/Chap3_multilabel_classification.png)
 
-
+![Classification multi-étiquette par réseau de neurones](img/Chap3_multilabel_classification_neural_network.png)
 
 ### La segmentation d'images
 
