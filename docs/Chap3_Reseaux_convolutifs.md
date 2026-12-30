@@ -185,7 +185,7 @@ Ainsi, on sait quel label a été prédit par le NN.
 
 Pour évaluer les performances d'un classifieur multiclasse, on peut généraliser le concept de **matrice de confusion** introduit pour la classification binaire.
 Chaque colonne correspond à une classe prédite, et chaque ligne à une classe réelle.
-On le remplit avec 
+On le remplit avec le
 
 ![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.png)
 
