@@ -84,10 +84,15 @@ Il existe différents types de classification suivant le nombre de labels possib
 Dans les cas où il n'y a que **2 labels possibles**, on parlera de **classification binaire**.
 Il s'agit du type de classification le plus simple, servant de base aux autres formes de classification.
 
+Elle revient à décider si une observation appartient ou non à une classe donnée.
+Si le classifieur détermine que l'observation appartient bien à cette classe on parlera de "**prédiction positive**".
+Dans le cas contraire, on parlera de "**prédiction négative**".
+
 Voici un exemple de classification binaire :
 
 Nous voulons déterminer si une photographie d'oiseau représente un _Bombycilla garrulus_ ou non.
 Il n'y aura donc que 2 labels possibles pour le classifieur, et nous choisissons "True" ou "False" : soit l'image représente un _Bombycilla garrulus_, soit elle représente un autre oiseau.
+"True" correspond donc à une prédiction positive, et "False" à une prédiction négative.
 
 ![Classification binaire](img/Chap3_binary_classification.png)
 
@@ -95,33 +100,32 @@ Un modèle de type "réseau de neurones" (NN) tels que ceux que nous allons trai
 Pour réaliser une classification binaire, un NN retournera une variable **quantitative continue** appelée "**logit**".
 Pour une observation en entrée, cette valeur sera plus ou moins grande suivant si le modèle prédit un label plutôt que l'autre.
 
-Les logits sont en général convertis en une valeur entre 0 et 1 par une **fonction de sortie**, afin d'être interprétables comme une **probabilité prédite** que le label correct soit "True".
+Les logits sont en général convertis en une valeur entre 0 et 1 par une **fonction de sortie**, afin d'être interprétables comme une **probabilité prédite** que le label positif soit correct.
 Nous donnerons plus tard dans ce chapitre la fonction couramment utilisée.
 
 On applique alors un **seuil** (par défaut 0.5) au-dessus duquel on renvoit 1, et sinon 0.
-Si 1 est renvoyé, pour notre exemple cela veut dire que le label prédit est "True".
-Sinon, le label renvoyé est "False".
+Si 1 est renvoyé, cela veut dire que le modèle réalise une prédiction positive.
+Sinon, le modèle réalise une prédiction négative.
+Le label correspondant est alors renvoyé.
 
 ![Classification binaire par réseau de neurones](img/Chap3_binary_classification_neural_network.png)
 
 Pour **évaluer les performances** d'un classifieur, on peut le tester sur des observations dont la classe est connue et **comparer ses prédictions à la réalité**.
 
-Lorqu'un classifieur réalise une prédiction, il n'y a que **4 situations possibles**.
-Pour notre exemple :
+Lorqu'un classifieur réalise une prédiction, il n'y a que **4 situations possibles** :
 
-* Le classifieur prédit "True" et le label attendu est bien "True", on parle alors de "**vrai positif**" (noté TP).
+* Le classifieur réalise une prédiction positive et elle est correcte, on parle alors de "**vrai positif**" (noté TP).
 
-* Le classifieur prédit "True" mais le label attendu est "False", on parle alors de "**faux positif**" (noté FP).
+* Le classifieur réalise une prédiction positive mais elle est fausse, on parle alors de "**faux positif**" (noté FP).
 
-* Le classifieur prédit "False" et le label attendu est bien "False", on parle alors de "**vrai négatif**" (noté TN).
+* Le classifieur réalise une prédiction négative et elle est correcte, on parle alors de "**vrai négatif**" (noté TN).
 
-* Le classifieur prédit "False" mais le label attendu est "True", on parle alors de "**faux négatif**" (noté FN).
+* Le classifieur réalise une prédiction négative mais elle est fausse, on parle alors de "**faux négatif**" (noté FN).
 
 TP et TN correspondent donc à des **prédictions correctes**, alors que FP et FN correspondent à des **prédictions incorrectes**.
 
-On peut généraliser à n'importe quel couple de labels d'une classification binaire.
-
-Après avoir testé les prédictions d'un classifieur pour un certain nombre d'observations, on va en général compter les TP, FP, TN et FN, puis construire un tableau avec leurs nombres.
+Après avoir testé les prédictions d'un classifieur pour un certain nombre d'observations, on va en général compter les TP, FP, TN et FN, puis construire un tableau $2 \times 2$ avec leurs nombres.
+Les colonnes correspondent aux prédictions (positive ou négative), et les lignes à la réalité (positive ou négative).
 Ce type de représentation s'appelle une "**matrice de confusion**".
 
 Elle permet de visualiser rapidement l'origine des erreurs commises par un classifieur, mais pour comparer 2 classifieurs entre eux on préfère souvent utiliser un **score unique** dérivé du nombre de TP, FP, TN et FN.
@@ -133,13 +137,13 @@ $\frac{TP+TN}{TP+FP+TN+FN}$
 
 On l'utilise quand les différents types de prédictions incorrectes sont comparables et que les observations des 2 classes sont équilibrées.
 
-* La **précision** mesure le taux de prédictions "True" correctes parmi toutes les prédictions "True".
+* La **précision** mesure le taux de prédictions positives correctes parmi toutes les prédictions positive.
 
 $\frac{TP}{TP+FP}$
 
 On l'utilise lorsque l'on veut plutôt éviter les faux positifs.
 
-* Le **rappel** mesure le taux de prédictions "True" correctes parmi toutes les observations qui auraient dû recevoir le label "True".
+* Le **rappel** mesure le taux de prédictions positives correctes parmi toutes les observations qui auraient dû recevoir une prédiction positive.
 
 $\frac{TP}{TP+FN}$
 
@@ -150,7 +154,7 @@ On l'utilise lorsque l'on veut plutôt éviter les faux négatifs.
 $\frac{2}{\frac{1}{precision}+\frac{1}{rappel}}$
 
 Ces 2 scores étant antagonistes, il permet de sélectionner un compromis.
-On le préfère à l'exactitude lorsque les observations devant être classées "True" sont très minoritaires.
+On le préfère à l'exactitude lorsque les observations devant être classées positives sont très minoritaires.
 
 **Il n'y a donc pas de score idéal**, tout dépend du type de prédictions incorrectes que l'on veut minimiser / du type de prédictions correctes que l'on veut maximiser pour répondre à un problème de vision par ordinateur donné.
 
@@ -167,9 +171,21 @@ Il y aura donc 3 labels possibles pour le classifieur. Nous avons choisi les nom
 
 ![Classification multiclasse](img/Chap3_multiclass_classification.png)
 
-Un modèle de type "réseau de neurones" (NN)
+Pour réaliser une classification multiclasse, un modèle de type "réseau de neurones" (NN) va donner en sortie **autant de "logits" que de classes possibles**.
+Chaque logit en sortie sera donc associé à un des labels définis pour notre problème.
+
+En général, on applique ensuite à ces logits une **fonction de sortie** pour les convertir en valeurs entre 0 et 1.
+Afin d'être interprétables comme des **probabilités prédite** d'appartenance à une classe, on ajoute la contrainte que la somme de ces valeurs doit être égale à 1.
+Il s'agit donc d'une fonction différente de celle utilisée pour la classification binaire, que nous introduirons plus tard dans ce chapitre.
+
+On retournera 1 pour la sortie ayant donné la probabilité la plus élevée, et 0 pour toutes les autres.
+Ainsi, on sait quel label a été prédit par le NN.
 
 ![Classification multiclasse](img/Chap3_multiclass_classification_neural_network.png)
+
+Pour évaluer les performances d'un classifieur multiclasse, on peut généraliser le concept de **matrice de confusion** introduit pour la classification binaire.
+Chaque colonne correspond à une classe prédite, et chaque ligne à une classe réelle.
+On le remplit avec 
 
 ![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.png)
 
