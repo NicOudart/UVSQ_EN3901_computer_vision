@@ -158,6 +158,8 @@ On le préfère à l'exactitude lorsque les observations devant être classées 
 
 **Il n'y a donc pas de score idéal**, tout dépend du type de prédictions incorrectes que l'on veut minimiser / du type de prédictions correctes que l'on veut maximiser pour répondre à un problème de vision par ordinateur donné.
 
+Voici une illustration d'une matrice de confusion pour une classification multiclasse, avec la détermination des différents scores :
+
 ![Matrice de confusion pour une classification binaire](img/Chap3_confusion_matrix_binary.gif)
 
 #### Classification multiclasse
@@ -185,13 +187,37 @@ Ainsi, on sait quel label a été prédit par le NN.
 
 Pour évaluer les performances d'un classifieur multiclasse, on peut généraliser le concept de **matrice de confusion** introduit pour la classification binaire.
 Chaque colonne correspond à une classe prédite, et chaque ligne à une classe réelle.
-On le remplit avec le
+Pour une série de tests sur un jeu d'observations, on remplit le tableau avec le nombre de prédictions d'une classe sachant la classe réelle.
+
+La diagonale de la matrice correspond alors aux **prédictions correctes**, et le reste aux **prédictions incorrectes**.
+L'**exactitude** du classifieur **toutes classes confondues** sera donc la trace de la matrice divisée par la somme de ses éléments.
+
+On peut lire la matrice de confusion **classe par classe**, en identifiant pour chaque classe le nombre de TP, TN, FP et FN.
+La **précision**, le **rappel** et le **score F1** sont alors calculés comme la moyenne des scores obtenus pour chaque classe.
+
+Voici une illustration d'une matrice de confusion pour 5 classes $C_1$, $C_2$, $C_3$, $C_4$ et $C_5$, et l'identification des TP, TN, FP et FN pour la classe $C_3 :
 
 ![Matrice de confusion pour une classification multiclasse](img/Chap3_confusion_matrix_multiclass.png)
 
+Une fois encore, ce type de représentation permet d'identifier l'origine des erreurs : avec quelle autre classe une classe est-elle souvent confondue ?
+Mais pour comparer rapidement 2 classifieur, on préfèrera utiliser un score global.
+
 #### Classification multi-étiquette
 
+Jusqu'à présent, nous avons considéré qu'on ne pouvait attribuer qu'un seul label à une observation.
+Or, il n'est pas rare que l'on puisse attribuer plusieurs  catégories à une même image.
+
+Dans les cas où on peut attribuer **plus 2 labels** à une même observation, on parlera de **classification multi-étiquette**.
+
+Voici un exemple de classification multi-étiquette :
+
+Nous voulons déterminer quelle est la couleur du plumage d'un oiseau sur une photographie, parmi les labels "white", "red", "green", "blue", "yellow", "orange", "brown", "gray" et "black".
+Un oiseau pouvant avoir un plumage de plusieurs couleurs à la fois, plusieurs labels peuvent correspondre à une même image.
+Par exemple, le _Bombycilla garrulus_ a un plumage brun, gris et jaune.
+
 ![Classification multi-étiquette](img/Chap3_multilabel_classification.png)
+
+
 
 ### La segmentation d'images
 
