@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Nicolas OUDART" /><link rel="canonical" href="https://nicoudart.github.io/UVSQ_EN3901_computer_vision/Chap3_Reseaux_convolutifs/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Chapitre III. Réseaux convolutifs - UVSQ_EN3901_computer_vision</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Chapitre III. R\u00e9seaux convolutifs";
+        var mkdocs_page_input_path = "Chap3_Reseaux_convolutifs.md";
+        var mkdocs_page_url = "/UVSQ_EN3901_computer_vision/Chap3_Reseaux_convolutifs/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> UVSQ_EN3901_computer_vision
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Accueil</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Chap1_Introduction_images/">Chapitre I. Introduction aux images</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Chap2_Filtrage_transformation/">Chapitre II. Filtrage et transformations</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Chapitre III. Réseaux convolutifs</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#images-exemples">Images exemples</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#problematiques-de-vision-par-ordinateur">Problématiques de vision par ordinateur</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#la-classification-dimages">La classification d'images</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#classification-binaire">Classification binaire</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#classification-multiclasse">Classification multiclasse</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#classification-multi-etiquette">Classification multi-étiquette</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#la-segmentation-dimages">La segmentation d'images</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#le-perceptron-multicouche-mlp">Le Perceptron Multicouche (MLP)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#copier-les-neurones">Copier les neurones</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-de-normalisation">Couches de normalisation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-lineaires">Couches linéaires</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-dactivation">Couches d'activation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-de-sortie">Couches de sortie</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#architecture-pour-la-classification-dimages">Architecture pour la classification d'images</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#les-limites-du-perceptron-multicouches">Les limites du perceptron multicouches</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#les-reseaux-de-neurones-convolutifs-cnn">Les Réseaux de Neurones Convolutifs (CNN)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#copier-le-cortex-visuel">Copier le cortex visuel</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-convolutives">Couches convolutives</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-de-reduction">Couches de réduction</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-daugmentation">Couches d'augmentation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-non-lineaires">Couches non-linéaires</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-totalement-connectees">Couches totalement connectées</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#couches-de-sortie_1">Couches de sortie</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#architecture-pour-la-classification-dimages_1">Architecture pour la classification d'images</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#architecture-pour-la-segmentation-dimages">Architecture pour la segmentation d'images</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vers-le-deep-learning">Vers le Deep Learning</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Chap4_Deep_Learning/">Chapitre IV. Deep Learning</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Ex1_Retouches/">Exercice 1</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Ex2_Traitement/">Exercice 2</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Ex3_Classification/">Exercice 3</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">UVSQ_EN3901_computer_vision</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Chapitre III. Réseaux convolutifs</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="chapitre-iii-reseaux-de-neurones-convolutifs">Chapitre III : Réseaux de neurones convolutifs</h1>
+<p>Ce chapitre traitera des réseaux de neurones de base pour l'analyse d'images : les "Réseaux de Neurones Convolutifs" (CNN).
+Il introduira en amont les principales problématiques de "vision par ordinateur" auxquelles les CNN peuvent répondre, ainsi que les réseaux de neurones plus classiques que sont les "perceptrons multicouches".
+L'idée sera de comprendre l'intérêt des CNN par rapport aux perceptrons multicouches.</p>
+<p>Nous nous concentrerons ici sur l'architecture : les méthodes pour déterminer les paramètres de ces réseaux de neurones feront l'objet du chapitre suivant.</p>
+<p><img alt="En-tête chapitre III" src="../img/Chap3_header.png" /></p>
+<p><em>SPOONER : "You are just a machine. An imitation of life. Can a robot write a symphony? Can a robot turn a canvas into a beautiful masterpiece?"</em></p>
+<p><em>SONNY : "Can you?"</em></p>
+<p><strong>I Robot, film réalisé par Alex Proyas, 2004</strong></p>
+<hr />
+<h2 id="images-exemples">Images exemples</h2>
+<p>Ce chapitre sera illustré par quelques images exemples.</p>
+<p>Vous trouverez la première image <a href="https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Bohemian_waxwing.jpg">ici</a>.</p>
+<p>Il s'agit d'une photographie d'un <em>Bombycilla garrulus</em>, aussi connu sous le nom de "Bohemian Waxwing", prise en 2023 à Boulder (Colorado, USA).</p>
+<p><img alt="Image exemple du Chapitre 3" src="../img/Chap3_example_image_bohemian_waxwing.png" /></p>
+<p>Vous trouverez la seconde image <a href="https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Steller_jay.jpg">ici</a></p>
+<p>Il s'agit d'une photographie d'un <em>Cyanocitta stelleri</em>, aussi connu sous le nom de "Steller's Jay", prise en 2023 au Rocky Mountain National Park (Colorado, USA).</p>
+<p><img alt="Image exemple du Chapitre 3" src="../img/Chap3_example_image_Steller_jay.png" /></p>
+<p>Vous trouverez la troisième image <a href="https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Canada_jay.jpg">ici</a></p>
+<p>Il s'agit d'une photographie d'un <em>Perisoreus canadensis</em>, aussi connu sous le nom de "Canada Jay", prise en 2023 au Rocky Mountain National Park (Colorado, USA).</p>
+<p><img alt="Image exemple du Chapitre 3" src="../img/Chap3_example_image_Canada_jay.png" /></p>
+<p>Nous utiliserons ces images pour illustrer les problèmes de classification.</p>
+<p>Vous trouverez la dernière image <a href="https://github.com/NicOudart/UVSQ_EN3901_computer_vision/blob/master/images/Bohemian_waxwing_2.jpg">ici</a>.</p>
+<p>Il s'agit cette fois-ci d'une photographie d'un groupe de <em>Bombycilla garrulus</em>, également prise en 2023 à Boulder.</p>
+<p><img alt="Image exemple du Chapitre 3" src="../img/Chap3_example_image_bohemian_waxwing_2.png" /></p>
+<p>Nous utiliserons cette image pour illustrer les problèmes de segmentation.</p>
+<p>N'hésitez pas à aller regarder les détails de la prise de vue des différentes photographies dans les métadonnées des images !</p>
+<h2 id="problematiques-de-vision-par-ordinateur">Problématiques de vision par ordinateur</h2>
+<p>Comme évoqué dès le premier chapitre, la <strong>vision</strong> ne se résume pas à acquérir et filtrer des images, il s'agit aussi d'en réaliser des <strong>interprétations complexes</strong> à la manière de notre cerveau.</p>
+<p>Pour répondre à des problèmes complexes de <strong>vision par ordinateur</strong>, on utilise depuis les années 2010 ce que l'on appelle des <strong>réseaux de neurones convolutifs</strong> (CNN).
+Il s'agit d'un type particulier de "<strong>réseaux de neurones</strong>" (NN), des modèles de Machine-Learning imitant dans une certaine mesure le fonctionnement des neurones humain pour apprendre à générer des variables de sortie désirées à partir d'une sélection de variables d'entrée.</p>
+<p>Mais avant toute chose, nous allons voir une sélection de <strong>problèmes classiques</strong> de vision par ordinateur qu'un CNN est capable de résoudre.</p>
+<p>Il existe de <strong>nombreuses problématiques</strong> de vision par ordinateur auxquelles on peut répondre avec un CNN.
+Lors de ce cours, nous nous concentrerons sur <strong>2 d'entre elles</strong> : </p>
+<ul>
+<li>
+<p>La <strong>classification d'images</strong>.</p>
+</li>
+<li>
+<p>La <strong>segmentation d'images</strong>.</p>
+</li>
+</ul>
+<p>Voyons la définition de chacun de ces types de problèmes, leurs enjeux, et comment évaluer les performances d'une solution.</p>
+<h3 id="la-classification-dimages">La classification d'images</h3>
+<p>En sciences des données, on appelle <strong>classification</strong> le fait d'associer une variable <strong>qualitative</strong> ou <strong>quantitative discrète</strong> appelée "<strong>label</strong>" (ou "étiquette") à des observations d'une sélection de variables.
+Ce label correspondra à une catégorie dans laquelle on veut ranger une observation, que l'on appelle sa "<strong>classe</strong>".
+On appelle un <strong>modèle</strong> conçu pour prédire le label d'une observation un "<strong>classifieur</strong>".</p>
+<p>Dans le cas de la <strong>classification d'images</strong>, on cherche à associer une <strong>identification</strong> à une image numérique, afin d'en caractériser le contenu.
+On définit en général un <strong>ensemble fini de labels</strong> possibles, correspondant aux classes que nous avons retenues pour un problème donné.</p>
+<p>Il existe différents types de classification suivant le nombre de labels possibles et/ou attribuables à une observation.</p>
+<h4 id="classification-binaire">Classification binaire</h4>
+<p>Dans les cas où il n'y a que <strong>2 labels possibles</strong>, on parlera de <strong>classification binaire</strong>.
+Il s'agit du type de classification le plus simple, servant de base aux autres formes de classification.</p>
+<p>Elle revient à décider si une observation appartient ou non à une classe donnée.
+Si le classifieur détermine que l'observation appartient bien à cette classe on parlera de "<strong>prédiction positive</strong>".
+Dans le cas contraire, on parlera de "<strong>prédiction négative</strong>".</p>
+<p>Voici un exemple de classification binaire :</p>
+<p>Nous voulons déterminer si une photographie d'oiseau représente un <em>Bombycilla garrulus</em> ou non.
+Il n'y aura donc que 2 labels possibles pour le classifieur, et nous choisissons "True" ou "False" : soit l'image représente un <em>Bombycilla garrulus</em>, soit elle représente un autre oiseau.
+"True" correspond donc à une prédiction positive, et "False" à une prédiction négative.</p>
+<p><img alt="Classification binaire" src="../img/Chap3_binary_classification.png" /></p>
+<p>Un modèle de type "réseau de neurones" (NN) tels que ceux que nous allons traiter dans ce chapitre ne peut pas directement retourner une variable qualitative ou quantitative discrète.
+Pour réaliser une classification binaire, un NN retournera une variable <strong>quantitative continue</strong> appelée "<strong>logit</strong>".
+Pour une observation en entrée, cette valeur sera plus ou moins grande suivant si le modèle prédit un label plutôt que l'autre.</p>
+<p>Les logits sont en général convertis en une valeur entre 0 et 1 par une <strong>fonction de sortie</strong>, afin d'être interprétables comme une <strong>probabilité prédite</strong> que le label positif soit correct.
+Nous donnerons plus tard dans ce chapitre la fonction couramment utilisée.</p>
+<p>On applique alors un <strong>seuil</strong> (par défaut 0.5) au-dessus duquel on renvoie 1, et sinon 0.
+Si 1 est renvoyé, cela veut dire que le modèle réalise une prédiction positive.
+Sinon, le modèle réalise une prédiction négative.
+Le label correspondant est alors renvoyé.</p>
+<p><img alt="Classification binaire par réseau de neurones" src="../img/Chap3_binary_classification_neural_network.png" /></p>
+<p>Pour <strong>évaluer les performances</strong> d'un classifieur, on peut le tester sur des observations dont la classe est connue et <strong>comparer ses prédictions à la réalité</strong>.</p>
+<p>Lorqu'un classifieur réalise une prédiction, il n'y a que <strong>4 situations possibles</strong> :</p>
+<ul>
+<li>
+<p>Le classifieur réalise une prédiction positive et elle est correcte, on parle alors de "<strong>vrai positif</strong>" (noté TP).</p>
+</li>
+<li>
+<p>Le classifieur réalise une prédiction positive mais elle est fausse, on parle alors de "<strong>faux positif</strong>" (noté FP).</p>
+</li>
+<li>
+<p>Le classifieur réalise une prédiction négative et elle est correcte, on parle alors de "<strong>vrai négatif</strong>" (noté TN).</p>
+</li>
+<li>
+<p>Le classifieur réalise une prédiction négative mais elle est fausse, on parle alors de "<strong>faux négatif</strong>" (noté FN).</p>
+</li>
+</ul>
+<p>TP et TN correspondent donc à des <strong>prédictions correctes</strong>, alors que FP et FN correspondent à des <strong>prédictions incorrectes</strong>.</p>
+<p>Après avoir testé les prédictions d'un classifieur pour un certain nombre d'observations, on va en général compter les TP, FP, TN et FN, puis construire un tableau <span class="arithmatex">\(2 \times 2\)</span> avec leurs nombres.
+Les colonnes correspondent aux prédictions (positive ou négative), et les lignes à la réalité (positive ou négative).
+Ce type de représentation s'appelle une "<strong>matrice de confusion</strong>".</p>
+<p>Elle permet de visualiser rapidement l'origine des erreurs commises par un classifieur, mais pour comparer 2 classifieurs entre eux on préfère souvent utiliser un <strong>score unique</strong> dérivé du nombre de TP, FP, TN et FN.
+Voici quelques scores classiques :</p>
+<ul>
+<li>L'<strong>exactitude</strong> mesure le taux de prédictions correctes parmi toutes les prédictions réalisées.</li>
+</ul>
+<p><span class="arithmatex">\(\frac{TP+TN}{TP+FP+TN+FN}\)</span></p>
+<p>On l'utilise quand les différents types de prédictions incorrectes sont comparables et que les observations des 2 classes sont équilibrées.</p>
+<ul>
+<li>La <strong>précision</strong> mesure le taux de prédictions positives correctes parmi toutes les prédictions positive.</li>
+</ul>
+<p><span class="arithmatex">\(\frac{TP}{TP+FP}\)</span></p>
+<p>On l'utilise lorsque l'on veut plutôt éviter les faux positifs.</p>
+<ul>
+<li>Le <strong>rappel</strong> mesure le taux de prédictions positives correctes parmi toutes les observations qui auraient dû recevoir une prédiction positive.</li>
+</ul>
+<p><span class="arithmatex">\(\frac{TP}{TP+FN}\)</span></p>
+<p>On l'utilise lorsque l'on veut plutôt éviter les faux négatifs.</p>
+<ul>
+<li>Le <strong>score F1</strong> est la moyenne harmonique de la précision et du rappel.</li>
+</ul>
+<p><span class="arithmatex">\(\frac{2}{\frac{1}{precision}+\frac{1}{rappel}}\)</span></p>
+<p>Ces 2 scores étant antagonistes, il permet de sélectionner un compromis.
+On le préfère à l'exactitude lorsque les observations devant être classées positives sont très minoritaires.</p>
+<p><strong>Il n'y a donc pas de score idéal</strong>, tout dépend du type de prédictions incorrectes que l'on veut minimiser / du type de prédictions correctes que l'on veut maximiser pour répondre à un problème de vision par ordinateur donné.</p>
+<p>Voici une illustration d'une matrice de confusion pour une classification multiclasse, avec la détermination des différents scores :</p>
+<p><img alt="Matrice de confusion pour une classification binaire" src="../img/Chap3_confusion_matrix_binary.gif" /></p>
+<h4 id="classification-multiclasse">Classification multiclasse</h4>
+<p>Dans les cas où il y a plus de <strong>2 labels possibles</strong>, on parlera de <strong>classification multiclasse</strong>.</p>
+<p>Voici un exemple de classification multiclasse :</p>
+<p>Nous voulons déterminer si une photographie d'oiseau représente un <em>Bombycilla garrulus</em>, un <em>Cyanocitta stelleri</em> ou un <em>Perisoreus canadensis</em>.
+Il y aura donc 3 labels possibles pour le classifieur. Nous avons choisi les noms vernaculaires de ces oiseaux : "bohemian_waxing", "Steller_jay" et "Canada_jay".</p>
+<p><img alt="Classification multiclasse" src="../img/Chap3_multiclass_classification.png" /></p>
+<p>Pour réaliser une classification multiclasse, un modèle de type "réseau de neurones" (NN) va donner en sortie <strong>autant de "logits" que de classes possibles</strong>.
+Chaque logit en sortie sera donc associé à un des labels définis pour notre problème.</p>
+<p>En général, on applique ensuite à ces logits une <strong>fonction de sortie</strong> pour les convertir en valeurs entre 0 et 1.
+Afin d'être interprétables comme des <strong>probabilités prédites</strong> d'appartenance à une classe, on ajoute la contrainte que la somme de ces valeurs doit être égale à 1.
+Il s'agit donc d'une fonction différente de celle utilisée pour la classification binaire, que nous introduirons plus tard dans ce chapitre.</p>
+<p>On retournera 1 pour la sortie ayant donné la probabilité la plus élevée, et 0 pour toutes les autres.
+Ainsi, on sait quel label a été prédit par le NN.
+Le label est alors renvoyé.</p>
+<p><img alt="Classification multiclasse par réseau de neurones" src="../img/Chap3_multiclass_classification_neural_network.png" /></p>
+<p>Pour évaluer les performances d'un classifieur multiclasse, on peut généraliser le concept de <strong>matrice de confusion</strong> introduit pour la classification binaire.
+Chaque colonne correspond à une classe prédite, et chaque ligne à une classe réelle.
+Pour une série de tests sur un jeu d'observations, on remplit le tableau avec le nombre de prédictions d'une classe sachant la classe réelle.</p>
+<p>La diagonale de la matrice correspond alors aux <strong>prédictions correctes</strong>, et le reste aux <strong>prédictions incorrectes</strong>.
+L'<strong>exactitude</strong> du classifieur <strong>toutes classes confondues</strong> sera donc la trace de la matrice divisée par la somme de ses éléments.</p>
+<p>On peut lire la matrice de confusion <strong>classe par classe</strong>, en identifiant pour chaque classe le nombre de TP, TN, FP et FN.
+La <strong>précision</strong>, le <strong>rappel</strong> et le <strong>score F1</strong> sont alors calculés comme la moyenne des scores obtenus pour chaque classe.</p>
+<p>Voici une illustration d'une matrice de confusion pour 5 classes <span class="arithmatex">\(C_1\)</span>, <span class="arithmatex">\(C_2\)</span>, <span class="arithmatex">\(C_3\)</span>, <span class="arithmatex">\(C_4\)</span> et <span class="arithmatex">\(C_5\)</span>, et l'identification des TP, TN, FP et FN pour la classe <span class="arithmatex">\(C_3\)</span> :</p>
+<p><img alt="Matrice de confusion pour une classification multiclasse" src="../img/Chap3_confusion_matrix_multiclass.png" /></p>
+<p>Une fois encore, ce type de représentation permet d'identifier l'origine des erreurs : avec quelle autre classe une classe est-elle souvent confondue ?
+Mais pour comparer rapidement 2 classifieur, on préfèrera utiliser un score global.</p>
+<h4 id="classification-multi-etiquette">Classification multi-étiquette</h4>
+<p>Jusqu'à présent, nous avons considéré qu'on ne pouvait attribuer qu'un seul label à une observation.
+Or, il n'est pas rare que l'on puisse attribuer plusieurs  catégories à une même image.</p>
+<p>Dans les cas où on peut attribuer <strong>plus 2 labels</strong> à une même observation, on parlera de <strong>classification multi-étiquette</strong>.</p>
+<p>Voici un exemple de classification multi-étiquette :</p>
+<p>Nous voulons déterminer quelle est la couleur du plumage d'un oiseau sur une photographie, parmi les labels "white", "red", "green", "blue", "yellow", "orange", "brown", "gray" et "black".
+Un oiseau pouvant avoir un plumage de plusieurs couleurs à la fois, plusieurs labels peuvent correspondre à une même image.
+Par exemple, le <em>Bombycilla garrulus</em> a un plumage brun, gris et jaune.</p>
+<p><img alt="Classification multi-étiquette" src="../img/Chap3_multilabel_classification.png" /></p>
+<p>Pour réaliser une classification multi-étiquette, un modèle de type "réseau de neurones" (NN) va réaliser <strong>autant de classifications binaires qu'il y a de labels possibles</strong>.</p>
+<p>Ce qui veut dire que le NN va renvoyer un logit pour chaque label possible, et à chacun sera appliqué la même <strong>fonction de sortie</strong> que pour la classification binaire, afin d'obtenir une valeur en 0 et 1.
+Ces valeurs peuvent être interprétées comme des <strong>probabilités prédites</strong> que chaque label soit correct.</p>
+<p>On applique à chacune de ces valeurs un <strong>seuil</strong> (par défaut 0.5) au-dessus duquel on retournera 1, ou sinon 0, pour chacun des labels possibles.
+Pour chaque 1, on renvoie le label correspondant.</p>
+<p><img alt="Classification multi-étiquette par réseau de neurones" src="../img/Chap3_multilabel_classification_neural_network.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nota Bene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pour la classification multiclasse, comme on ne peut attribuer qu'un label à une observation, nous faisons en sorte que la somme des probabilités prédites par le NN donnent 1.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dans le cas de la classification multi-étiquette, une observation pouvant avoir plusieurs labels à la fois, on ne contraint pas la somme des probabilités prédites à donner 1.</td>
+</tr>
+</tbody>
+</table>
+<p>Pour évaluer les performances d'un classieur multi-étiquette, une matrice de confusion est peu utile, car elle ne permet pas d'identifier clairement l'origine des erreurs commises par le modèle.
+En effet, plusieurs labels pouvant être attribués à une observation, il est impossible d'affirmer qu'une classe est confondue avec une autre.</p>
+<p>C'est pourquoi on va généralement se contenter d'évaluer des scores sur un jeu d'observations de test.
+L<strong>exactitude</strong> peut être calculée comme le nombre d'observations pour lesquelles tous les labels sont correctement prédits divisé par le nombre total d'observations.
+On peut aussi évaluer la <strong>précision</strong>, le <strong>rappel</strong> et le <strong>score F1</strong> pour chaque label, puis faire une moyenne.</p>
+<h3 id="la-segmentation-dimages">La segmentation d'images</h3>
+<p><img alt="Segmentation sémantique" src="../img/Chap3_semantic_segmentation.png" /></p>
+<p><img alt="Segmentation par instance" src="../img/Chap3_instance_segmentation.png" /></p>
+<p><img alt="Segmentation panoptique" src="../img/Chap3_panoptic_segmentation.png" /></p>
+<p><img alt="Indice de Jaccard" src="../img/Chap3_Jaccard_index.gif" /></p>
+<h2 id="le-perceptron-multicouche-mlp">Le Perceptron Multicouche (MLP)</h2>
+<h3 id="copier-les-neurones">Copier les neurones</h3>
+<h3 id="couches-de-normalisation">Couches de normalisation</h3>
+<h3 id="couches-lineaires">Couches linéaires</h3>
+<h3 id="couches-dactivation">Couches d'activation</h3>
+<h3 id="couches-de-sortie">Couches de sortie</h3>
+<h3 id="architecture-pour-la-classification-dimages">Architecture pour la classification d'images</h3>
+<h3 id="les-limites-du-perceptron-multicouches">Les limites du perceptron multicouches</h3>
+<h2 id="les-reseaux-de-neurones-convolutifs-cnn">Les Réseaux de Neurones Convolutifs (CNN)</h2>
+<h3 id="copier-le-cortex-visuel">Copier le cortex visuel</h3>
+<h3 id="couches-convolutives">Couches convolutives</h3>
+<h3 id="couches-de-reduction">Couches de réduction</h3>
+<h3 id="couches-daugmentation">Couches d'augmentation</h3>
+<h3 id="couches-non-lineaires">Couches non-linéaires</h3>
+<h3 id="couches-totalement-connectees">Couches totalement connectées</h3>
+<h3 id="couches-de-sortie_1">Couches de sortie</h3>
+<h3 id="architecture-pour-la-classification-dimages_1">Architecture pour la classification d'images</h3>
+<h3 id="architecture-pour-la-segmentation-dimages">Architecture pour la segmentation d'images</h3>
+<h2 id="vers-le-deep-learning">Vers le Deep Learning</h2>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../Chap2_Filtrage_transformation/" class="btn btn-neutral float-left" title="Chapitre II. Filtrage et transformations"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../Chap4_Deep_Learning/" class="btn btn-neutral float-right" title="Chapitre IV. Deep Learning">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../Chap2_Filtrage_transformation/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../Chap4_Deep_Learning/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
