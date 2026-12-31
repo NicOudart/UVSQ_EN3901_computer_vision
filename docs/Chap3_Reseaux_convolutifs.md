@@ -103,7 +103,7 @@ Pour une observation en entrée, cette valeur sera plus ou moins grande suivant 
 Les logits sont en général convertis en une valeur entre 0 et 1 par une **fonction de sortie**, afin d'être interprétables comme une **probabilité prédite** que le label positif soit correct.
 Nous donnerons plus tard dans ce chapitre la fonction couramment utilisée.
 
-On applique alors un **seuil** (par défaut 0.5) au-dessus duquel on renvoit 1, et sinon 0.
+On applique alors un **seuil** (par défaut 0.5) au-dessus duquel on renvoie 1, et sinon 0.
 Si 1 est renvoyé, cela veut dire que le modèle réalise une prédiction positive.
 Sinon, le modèle réalise une prédiction négative.
 Le label correspondant est alors renvoyé.
@@ -177,11 +177,12 @@ Pour réaliser une classification multiclasse, un modèle de type "réseau de ne
 Chaque logit en sortie sera donc associé à un des labels définis pour notre problème.
 
 En général, on applique ensuite à ces logits une **fonction de sortie** pour les convertir en valeurs entre 0 et 1.
-Afin d'être interprétables comme des **probabilités prédite** d'appartenance à une classe, on ajoute la contrainte que la somme de ces valeurs doit être égale à 1.
+Afin d'être interprétables comme des **probabilités prédites** d'appartenance à une classe, on ajoute la contrainte que la somme de ces valeurs doit être égale à 1.
 Il s'agit donc d'une fonction différente de celle utilisée pour la classification binaire, que nous introduirons plus tard dans ce chapitre.
 
 On retournera 1 pour la sortie ayant donné la probabilité la plus élevée, et 0 pour toutes les autres.
 Ainsi, on sait quel label a été prédit par le NN.
+Le label est alors renvoyé.
 
 ![Classification multiclasse par réseau de neurones](img/Chap3_multiclass_classification_neural_network.png)
 
@@ -217,7 +218,22 @@ Par exemple, le _Bombycilla garrulus_ a un plumage brun, gris et jaune.
 
 ![Classification multi-étiquette](img/Chap3_multilabel_classification.png)
 
+Pour réaliser une classification multi-étiquette, un modèle de type "réseau de neurones" (NN) va réaliser **autant de classifications binaires qu'il y a de labels possibles**.
+
+Ce qui veut dire que le NN va renvoyer un logit pour chaque label possible, et à chacun sera appliqué la même **fonction de sortie** que pour la classification binaire, afin d'obtenir une valeur en 0 et 1.
+Ces valeurs peuvent être interprétées comme des **probabilités prédites** que chaque label soit correct.
+
+On applique à chacune de ces valeurs un **seuil** (par défaut 0.5) au-dessus duquel on retournera 1, ou sinon 0, pour chacun des labels possibles.
+Pour chaque 1, on renvoie le label correspondant.
+
 ![Classification multi-étiquette par réseau de neurones](img/Chap3_multilabel_classification_neural_network.png)
+
+|Nota Bene|
+|:-|
+|Pour la classification multiclasse, comme on ne peut attribuer qu'un label à une observation, nous faisons en sorte que la somme des probabilités prédites par le NN donnent 1.|
+|Dans le cas de la classification multi-étiquette, une observation pouvant avoir plusieurs labels à la fois, on ne contraint pas la somme des probabilités prédites à donner 1.|
+
+Pour évaluer les performances d'un classieur multi-étiquette,
 
 ### La segmentation d'images
 
