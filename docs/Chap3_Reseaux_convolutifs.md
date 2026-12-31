@@ -233,9 +233,16 @@ Pour chaque 1, on renvoie le label correspondant.
 |Pour la classification multiclasse, comme on ne peut attribuer qu'un label à une observation, nous faisons en sorte que la somme des probabilités prédites par le NN donnent 1.|
 |Dans le cas de la classification multi-étiquette, une observation pouvant avoir plusieurs labels à la fois, on ne contraint pas la somme des probabilités prédites à donner 1.|
 
-Pour évaluer les performances d'un classieur multi-étiquette,
+Pour évaluer les performances d'un classieur multi-étiquette, une matrice de confusion est peu utile, car elle ne permet pas d'identifier clairement l'origine des erreurs commises par le modèle.
+En effet, plusieurs labels pouvant être attribués à une observation, il est impossible d'affirmer qu'une classe est confondue avec une autre.
+
+C'est pourquoi on va généralement se contenter d'évaluer des scores sur un jeu d'observations de test.
+L**exactitude** peut être calculée comme le nombre d'observations pour lesquelles tous les labels sont correctement prédits divisé par le nombre total d'observations.
+On peut aussi évaluer la **précision**, le **rappel** et le **score F1** pour chaque label, puis faire une moyenne.
 
 ### La segmentation d'images
+
+
 
 ![Segmentation sémantique](img/Chap3_semantic_segmentation.png)
 
